@@ -274,7 +274,7 @@ body:not(.testing) .test{display:none!important}
     <div>
       <h1>西门町<br>出餐挑战</h1>
       <p class="sub">等餐 90 秒，当一回西门町的店长。带位、点单、把热腾腾的菜送上桌！</p>
-      <p class="rule30">堂食消费满 <b>RM30</b> 即可参加</p>
+      <p class="rule30">堂食消费满 <b>RM30</b> 即可参加 · 一张账单只算一个成绩</p>
     </div>
     <div id="mascot"></div>
   </div>
@@ -321,7 +321,7 @@ body:not(.testing) .test{display:none!important}
     <p class="note" id="levelTxt"></p>
     <details><summary>活动条款</summary>
       <ul style="padding-left:18px;margin:6px 0">
-        <li>参加资格：堂食单张账单消费满 RM30。</li>
+        <li>参加资格：堂食单张账单消费满 RM30。</li><li><b>一张账单只算一个成绩为准</b>：同一张单多人玩，只以其中一个成绩计算排名和奖品。</li>
         <li>每个电话号码每天（马来西亚时间）有一局练习（不计分）和一局正式挑战；排行榜和小吃只算正式局，每周取个人最高分排名。</li>
         <li>每周一至周日计算，星期一中午公布得奖者，并以 WhatsApp 通知。</li>
         <li>现金券以 WhatsApp 发送专属链接；使用时须出示比赛当周在本店消费满 RM30 的单据。</li><li>小吃券每天名额有限，送完即止。</li>
@@ -844,7 +844,7 @@ async function realVoucher(code){
   {const md=$('#vMedal');md.textContent=snack?'':String(v.rank);md.className='medal'+(v.rank>1?' r'+v.rank:'')}
   $('#vFor').textContent=snack?`出餐挑战达标奖 · ${fmt(new Date(v.issued_at))}`:`出餐挑战 第 ${+v.week_no} 周 · 第 ${v.rank} 名得主`;
   $('#vName').textContent=`${v.n}（${v.p}）`;$('#vExp').textContent=fmt(lastDay(v.expires_at));
-  $('#vTerms').innerHTML=(snack?['只限发券当天在店内兑换','当天账单满 RM30 才可兑换','每张单限兑换一份','不能兑换现金，不能转让']:[`有效期至 ${fmt(lastDay(v.expires_at))}`,'只限堂食，每张单限用一张','需出示得奖当周在本店消费满 RM30 的单据','不能兑换现金，不找零','不能与其他优惠同时使用']).map(t=>`<li>${esc(t)}</li>`).join('');
+  $('#vTerms').innerHTML=(snack?['只限发券当天在店内兑换','当天账单满 RM30 才可兑换','每张单限兑换一份','不能兑换现金，不能转让']:[`有效期至 ${fmt(lastDay(v.expires_at))}`,'只限堂食，每张单限用一张','需出示得奖当周在本店消费满 RM30 的单据','一张账单只算一个成绩为准','不能兑换现金，不找零','不能与其他优惠同时使用']).map(t=>`<li>${esc(t)}</li>`).join('');
   try{$('#vQr').innerHTML='';if(window.qrcode){const q=qrcode(0,'M');q.addData(v.code);q.make();$('#vQr').innerHTML=q.createSvgTag({cellSize:4,margin:0})}}catch(e){}
   setReal(v)}
 function setReal(v){const used=!!v.redeemed_at;$('#vc').classList.toggle('used',used);$('#vStamp').hidden=!used;
