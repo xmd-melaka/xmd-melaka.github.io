@@ -275,6 +275,7 @@ body:not(.testing) .test{display:none!important}
 .xmasbar{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#0f6b3a,#c8102e);color:#fff;text-decoration:none;font-size:15px}.xmasbar small{opacity:.85}
 .xmascard{background:linear-gradient(180deg,#eaf6ee,#fff)}.lbx{list-style:none;padding:0;margin:0}.lbx li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06)}.lbx li.me{background:#fff6da}.lbx .rk{width:26px;text-align:center;font-weight:800}.lbx li>span:nth-child(2){flex:1}.lbx small{display:block;opacity:.6;font-size:12px}
 .stime{font-size:17px;margin-top:6px}.sres.wait{background:#fff3d6}.rep{white-space:pre-wrap;font:14px/1.6 inherit;background:#f6f6f6;border-radius:10px;padding:10px;margin:8px 0}
+.drawstage{font-size:34px;font-weight:800;text-align:center;padding:18px 8px;margin:8px 0;border-radius:14px;background:linear-gradient(135deg,#0f6b3a,#c8102e);color:#fff;min-height:44px}
 </style>
 </head>
 <body>
@@ -303,7 +304,7 @@ body:not(.testing) .test{display:none!important}
       <a class="mv" href="#voucher"><span class="mv-top"><img src="img/emblem.png" alt="">第 1 名</span><b>RM88</b><span class="mv-bot">现金券 · 点我看</span></a><a class="mv" href="#voucher-48"><span class="mv-top"><img src="img/emblem.png" alt="">第 2 名</span><b>RM48</b><span class="mv-bot">现金券 · 点我看</span></a><a class="mv" href="#voucher-28"><span class="mv-top"><img src="img/emblem.png" alt="">第 3 名</span><b>RM28</b><span class="mv-bot">现金券 · 点我看</span></a>
     </div>
     <div class="rec" id="recStart" style="margin-top:10px"></div>
-    <a class="xmasbar" href="#rank" id="xmasStart">🎄 <span><b>圣诞大奖</b> · 12 月最高分送 <b>RM200 圣诞礼物</b><br><small>点我看目前谁领先</small></span></a>
+    <a class="xmasbar" href="#rank" id="xmasStart">🎄 <span><b>圣诞抽奖</b> · 抽 <b>5 份 RM50 圣诞礼物</b><br><small>12 月 1–24 日每天玩一局正式挑战 = 1 次机会 · 点我看</small></span></a>
   </div>
   <div class="card">
     <div class="fun" style="font-size:22px">奖品怎么拿？</div>
@@ -337,7 +338,7 @@ body:not(.testing) .test{display:none!important}
         <li>参加资格：堂食单张账单消费满 RM30。</li><li><b>一张账单只算一个成绩为准</b>：同一张单多人玩，只能用其中一个成绩领奖；领奖时员工会登记单号，同一张单不能领两次。</li>
         <li>每个电话号码每天（马来西亚时间）有一局练习（不计分）和一局正式挑战；排行榜和小吃只算正式局，每周取个人最高分排名。</li>
         <li>每周一至周日计算，星期一中午公布得奖者，并以 WhatsApp 通知。</li>
-        <li>现金券以 WhatsApp 发送专属链接；使用时须出示比赛当周在本店消费满 RM30 的单据。</li><li>小吃券每天名额有限，送完即止；从第二天起 14 天内有效，下次来店堂食满 RM30 可兑换芋圆冰或盐酥鸡一份。</li><li>圣诞大奖：12 月 1 日至 31 日，正式挑战个人最高分第一名，获得 RM200 圣诞礼物，1 月初以 WhatsApp 通知。同分以先达到者为准。</li>
+        <li>现金券以 WhatsApp 发送专属链接；使用时须出示比赛当周在本店消费满 RM30 的单据。</li><li>小吃券每天名额有限，送完即止；从第二天起 14 天内有效，下次来店堂食满 RM30 可兑换芋圆冰或盐酥鸡一份。</li><li>圣诞抽奖：12 月 1 日至 24 日，每天完成一局正式挑战得 1 次抽奖机会（同一天只算一次，来越多天机会越多）。参加抽奖不需额外消费。12 月 25 日在店内公开抽出 5 位，每位获得 RM50 圣诞礼物，以 WhatsApp 通知，12 月 31 日前来店领取，领奖不需消费。</li>
         <li>现金券有效期 30 天，从下次来店开始使用；只限堂食，每张单限用一张，不能兑换现金，不能与其他优惠同时使用。</li>
         <li>得奖通知只用于本活动。只有勾选「愿意收到优惠消息」的玩家，才会收到西门町的优惠讯息，随时回复 STOP 即可取消。</li>
         <li>如发现作弊，西门町有权取消成绩及奖项。</li>
@@ -354,7 +355,7 @@ body:not(.testing) .test{display:none!important}
         <a class="mv" href="#voucher"><span class="mv-top"><img src="img/emblem.png" alt="">第 1 名</span><b>RM88</b><span class="mv-bot">现金券 · 点我看</span></a><a class="mv" href="#voucher-48"><span class="mv-top"><img src="img/emblem.png" alt="">第 2 名</span><b>RM48</b><span class="mv-bot">现金券 · 点我看</span></a><a class="mv" href="#voucher-28"><span class="mv-top"><img src="img/emblem.png" alt="">第 3 名</span><b>RM28</b><span class="mv-bot">现金券 · 点我看</span></a>
       </div>
     </div>
-    <div class="card xmascard" id="xmasCard" hidden><div class="fun" style="font-size:24px">🎄 圣诞大奖</div><p class="sub" id="xmasTxt" style="margin:4px 0 8px"></p><ol class="lbx" id="xmasList"></ol><p class="note" id="xmasMe"></p></div>
+    <div class="card xmascard" id="xmasCard" hidden><div class="fun" style="font-size:24px">🎄 圣诞抽奖</div><p class="sub" id="xmasTxt" style="margin:4px 0 8px"></p><ol class="lbx" id="xmasList"></ol><p class="note" id="xmasMe"></p></div>
     <div class="card lb"><ol id="rankList"></ol><p class="note"><span id="rankCount"></span> 每个人只算本周最高的一次正式挑战。</p></div>
     <div class="card"><div class="fun" style="font-size:22px">上周得奖者</div><ol class="mini" id="lastWeek"></ol></div>
     <button class="btn" id="goPlay">我也要挑战</button>
@@ -544,9 +545,13 @@ async function renderRank(){
   try{const d=await rpc('game_leaderboard',{p_phone:mine?mine.p:null});
     $('#rankList').innerHTML=lbRows(d.top,d.me)+(!d.me?'<li><span class="rk">?</span><span>你还没有正式挑战<small>玩一局正式挑战，分数就会出现在这里</small></span><b></b></li>':'');
     $('#rankCount').textContent=d.players?`本周已有 ${d.players} 人挑战`:'';
-    const x=d.xmas;if(x&&x.live){$('#xmasCard').hidden=false;const ed=new Date(x.end+'T12:00:00');$('#xmasTxt').innerHTML=`12 月 1 日至 ${ed.getMonth()+1} 月 ${ed.getDate()} 日最高分第一名，送 <b>${esc(x.prize)}</b>！已有 ${x.players} 人参加。`;
-      $('#xmasList').innerHTML=x.top.length?x.top.map(r=>`<li class="${r.me?'me':''}"><span class="rk">${r.rk}</span><span>${esc(r.n)}${r.me?'（你）':''}<small>${esc(r.p)}</small></span><b>${r.s}${r.rk===1?' <small>🎁</small>':''}</b></li>`).join(''):'<li><span class="rk">-</span><span>还没有人，第一个就是你！</span><b></b></li>';
-      $('#xmasMe').textContent=x.me?`你目前第 ${x.me.rk} 名，最高 ${x.me.s} 分`+(x.top[0]&&x.me.rk>1?`，离第一名还差 ${x.top[0].s-x.me.s} 分`:''):''}
+    const x=d.draw;if(x&&x.live){$('#xmasCard').hidden=false;
+      $('#xmasCard .fun').textContent='🎄 圣诞抽奖';
+      if(x.winners.length){$('#xmasTxt').innerHTML=`恭喜以下 ${x.winners.length} 位得到 <b>${esc(x.prize)}</b>！我们会用 WhatsApp 通知，12 月 31 日前来店领取。`;
+        $('#xmasList').innerHTML=x.winners.map(w=>`<li class="${w.me?'me':''}"><span class="rk">🎁</span><span>${esc(w.n)}${w.me?'（你！）':''}<small>${esc(w.p)}</small></span><b></b></li>`).join('');$('#xmasMe').textContent=''}
+      else{$('#xmasTxt').innerHTML=`12 月 1 日至 24 日，<b>每天玩一局正式挑战 = 1 次机会</b>，来越多天机会越多！12 月 25 日店内公开抽出 <b>${x.n} 份 ${esc(x.prize)}</b>。`;
+        $('#xmasList').innerHTML=`<li><span class="rk">👥</span><span>已经有 <b>${x.people}</b> 人参加<small>一共 ${x.tickets} 次机会</small></span><b></b></li>`;
+        $('#xmasMe').textContent=x.mine?`你目前有 ${x.mine} 次机会。明天再来玩，就多 1 次！`:(x.open?'玩一局正式挑战，就有 1 次抽奖机会。':'')}}
     $('#lastWeek').innerHTML=d.last_week.length?d.last_week.map(r=>`<li><span>第 ${r.rk} 名 · ${esc(r.n)}</span><b>RM${r.amt}</b></li>`).join(''):'<li><span>第一周，还没有得奖者</span><b></b></li>';
   }catch(e){$('#rankList').innerHTML=`<li><span class="rk">!</span><span>${NETMSG}<small><a href="#rank" onclick="location.reload()">重新载入</a></small></span><b></b></li>`}
 }
@@ -898,6 +903,9 @@ function setReal(v){const used=!!v.redeemed_at;$('#vc').classList.toggle('used',
 let APIN='';try{APIN=sessionStorage.getItem('xmd_apin')||''}catch(e){}
 $('#aF').addEventListener('submit',e=>{e.preventDefault();APIN=$('#aPin').value;loadAdmin()});
 const waNum=p=>'6'+p;
+function confirmDraw(){return true}
+const drawMsg=w=>`恭喜 ${w.n}！🎄 你在「西门町出餐挑战」圣诞抽奖中得到 RM50 圣诞礼物！\n\n请在 12 月 31 日前来西门町台湾总汇，把这个信息给服务员看就可以领取（领奖不需消费）。圣诞快乐！`;
+function drawLi(w){return `<li><span><b>第 ${w.place} 位 · ${esc(w.n)}</b> · ${esc(w.p)}<small>${w.t} 次机会</small></span><a class="btn wa" href="https://wa.me/${waNum(w.p)}?text=${encodeURIComponent(drawMsg(w))}" target="_blank" rel="noopener">WhatsApp 通知</a></li>`}
 async function loadAdmin(){$('#aErr').textContent='';
   let d;try{d=await rpc('game_admin',{p_pin:APIN})}catch(e){$('#aErr').textContent=e.code==='locked'?'PIN 错太多次，请 10 分钟后再试':NETMSG;return}
   if(d.error){$('#aErr').textContent='PIN 不对';APIN='';return}
@@ -910,9 +918,17 @@ async function loadAdmin(){$('#aErr').textContent='';
   <div class="card"><div class="fun" style="font-size:22px">现金券得奖者</div>${d.winners.length?`<ul class="alist">${d.winners.map(w=>`<li><span><b>第 ${w.rank} 名 RM${w.amount}</b> · ${esc(w.n)} · ${esc(w.phone)}<small>${esc(fmt(new Date(w.week_start+'T12:00:00')))} 那周 · ${w.redeemed_at?'已使用 '+esc(hm(w.redeemed_at)):'未使用'}</small></span><a class="btn wa" href="https://wa.me/${waNum(w.phone)}?text=${encodeURIComponent(wMsg(w))}" target="_blank" rel="noopener">WhatsApp 发券</a></li>`).join('')}</ul>`:'<p class="sub">还没有得奖者。每个星期一中午 12 点系统会自动选出上周前三名，出现在这里。</p>'}</div>
   <div class="card"><div class="fun" style="font-size:22px">本周排行（完整电话）</div><ol class="alist">${d.board.map((r,k)=>`<li><span><b>${k+1}. ${esc(r.n)}</b> · ${esc(r.phone)}</span><b>${r.s}</b></li>`).join('')||'<li><span>本周还没有人玩</span></li>'}</ol></div>
   <div class="card"><div class="fun" style="font-size:22px">愿意收优惠的客户（${d.optins.length} 人）</div><p class="sub">这些客人勾了「愿意收到优惠消息」，可以加进 WhatsApp 广播名单。</p><button class="btn alt" id="aCopy">复制名单（Excel 可贴）</button><p class="note" id="aCopyMsg"></p><ol class="alist">${d.optins.slice(0,50).map(o=>`<li><span>${esc(o.n)} · ${esc(o.phone)}</span><small>${esc(hm(o.at))}</small></li>`).join('')}</ol>${d.optins.length>50?'<p class="note">只显示最新 50 人，复制会包含全部。</p>':''}</div>
-  <div class="card"><div class="fun" style="font-size:22px">🎄 圣诞大奖（12 月最高分）</div><ol class="alist">${(d.xmas&&d.xmas.top||[]).map(r=>`<li><span><b>${r.rk}. ${esc(r.n)}</b> · ${esc(r.p)}<small>${esc(hm(r.at))}</small></span><b>${r.s}</b></li>`).join('')||'<li><span>还没有人</span></li>'}</ol></div>
+  <div class="card"><div class="fun" style="font-size:22px">🎄 圣诞抽奖</div><p class="sub">${d.draw.people} 人参加 · ${d.draw.tickets} 次机会 · 抽 ${d.draw.n} 份 ${esc(d.draw.prize)}</p><div id="drawStage" class="drawstage">${d.draw.winners.length?'':'🎁'}</div><ol class="alist" id="drawWin">${d.draw.winners.map(w=>drawLi(w)).join('')}</ol>${d.draw.winners.length?'':d.draw.can_draw?'<button class="btn" id="drawGo">开始抽奖（只能抽一次）</button>':`<p class="note">12 月 25 日起才能抽奖（报名到 ${esc(d.draw.end)}）。</p>`}</div>
   <div class="card"><div class="fun" style="font-size:22px">上周报告</div><pre class="rep">${esc(d.report||'')}</pre><a class="btn wa" href="https://wa.me/601136626968?text=${encodeURIComponent(d.report||'')}" target="_blank" rel="noopener">WhatsApp 发给 011-36626968</a></div>
   <button class="btn alt" id="aRef">刷新</button><button class="btn alt" id="aOut">登出</button>`;
+  if($('#drawGo'))$('#drawGo').onclick=async()=>{if(!confirmDraw())return;const b=$('#drawGo');b.disabled=true;
+    let r;try{r=await rpc('game_draw_run',{p_pin:APIN})}catch(e){b.disabled=false;$('#drawStage').textContent=NETMSG;return}
+    if(r.error&&r.error!=='already_drawn'){b.disabled=false;$('#drawStage').textContent=r.error==='too_early'?'还没到抽奖日期':'PIN 失效，请重新登入';return}
+    b.remove();const pool=(r.draw.pool||[]).map(x=>x.n),win=r.draw.winners;audio();
+    for(const w of win){const st=$('#drawStage');const t0=Date.now();
+      await new Promise(ok=>{const iv=setInterval(()=>{st.textContent=pool.length?pool[Math.floor(Math.random()*pool.length)]:'…';if(Date.now()-t0>2600){clearInterval(iv);ok()}},80)});
+      st.innerHTML=`🎉 ${esc(w.n)}`;sfx('cash');$('#drawWin').insertAdjacentHTML('beforeend',drawLi(w));await new Promise(ok=>setTimeout(ok,1800))}
+    $('#drawStage').textContent='🎄 抽奖完成！'};
   $('#aRef').onclick=loadAdmin;$('#aOut').onclick=()=>{APIN='';try{sessionStorage.removeItem('xmd_apin')}catch(e){}$('#aBody').hidden=true;$('#aF').hidden=false;$('#aPin').value=''};
   $('#aCopy').onclick=async()=>{const t='昵称\t电话\t同意时间\n'+d.optins.map(o=>`${o.n}\t+6${o.phone}\t${hm(o.at)}`).join('\n');try{await navigator.clipboard.writeText(t);$('#aCopyMsg').textContent='已复制，可以直接贴到 Excel 或 Google Sheets。'}catch(e){$('#aCopyMsg').textContent='复制不了，请长按下面的名单复制。'}};
 }
