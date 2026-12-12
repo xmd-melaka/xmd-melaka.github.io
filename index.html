@@ -280,9 +280,9 @@ body:not(.testing) .test{display:none!important}
 @keyframes bob{to{transform:translateY(-4px) rotate(8deg)}}
 .grp.vip{border-color:#C8102E;box-shadow:0 0 0 3px #FFD54A,0 0 14px #FFD54A}.grp.vip b{color:#C8102E}
 .cell.vip{box-shadow:inset 0 0 0 3px #FFD54A,0 0 12px #FFD54A}
-.tkbar{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:6px;z-index:6}
-.tkt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;padding:6px 4px 10px;border-radius:12px;border:2px dashed #C8102E;background:#FFF8E6;font:inherit;font-size:12px;color:#3A2416;cursor:pointer;animation:tkin .35s ease-out}
-.tkt .di{width:38px;height:38px;border-radius:8px;object-fit:cover}.tkt em{font-style:normal;font-weight:700;color:#C8102E}.tkt.ck{border-style:solid}.tkt .bar{bottom:3px;left:8%;right:8%}
+.kitchen{position:relative}.tkbar{position:absolute;right:8px;bottom:6px;display:flex;gap:6px;z-index:9}
+.tkt{position:relative;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;column-gap:6px;align-items:center;padding:4px 8px 9px 4px;border-radius:12px;border:2px dashed #C8102E;background:#FFF8E6;font:inherit;font-size:12px;color:#3A2416;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.tkt>b{grid-column:1/3;font-size:12px;line-height:1.1;text-align:left}.tkt>span{grid-row:2;font-size:12px;font-weight:700;display:none}.tkt .di{grid-row:2;width:34px;height:34px;border-radius:8px;object-fit:cover}.tkt em{font-style:normal;font-weight:700;color:#C8102E}.tkt.ck{border-style:solid}.tkt .bar{bottom:3px;left:8%;right:8%}
 @keyframes tkin{from{transform:translateY(-20px) scale(.8);opacity:0}}
 </style>
 </head>
@@ -612,7 +612,7 @@ function makeLevel(mode){const r=rng(hash((mode==='prac'?'prac':'xmd')+dayKey));
     t+=t>=GAME-20?2.6+r()*1.2:Math.max(3.2,6.6-3*(t/GAME))+r()*1.6}
   /* 🎅 圣诞老人 VIP：3 组，分散在 12 秒之后 */
   const cand=L.filter(g=>g.at>=12&&g.at<=GAME-10);const step=Math.floor(cand.length/3)||1;
-  for(let k=0;k<3&&k*step<cand.length;k++){const g=cand[k*step+Math.floor(r()*Math.max(1,step-1))]||cand[k*step];if(g){g.vip=true;g.size=2;g.color='#C8102E'}}
+  for(let k=0;k<3&&k*step<cand.length;k++){const g=cand[k*step+Math.floor(r()*Math.max(1,step-1))]||cand[k*step];if(g){g.vip=true;g.size=2;g.color=COLORS[2]}}
   /* 今日任务的菜至少出现 5 次 */
   let have=L.filter(g=>g.dish===MIS.d).length;
   for(let tries=0;have<5&&tries<200;tries++){const g=L[Math.floor(r()*L.length)];if(g.dish!==MIS.d){g.dish=MIS.d;have++}}
@@ -684,7 +684,7 @@ async function start(mode){
   setRec(mode);
   G={mode,t0:performance.now(),now:0,level:makeLevel(mode),li:0,queue:[],tables:TABLES.map(t=>({...t,st:'free',g:null})),pass:[],cook:[],carry:null,sel:null,score:0,combo:0,
      st:{seat:0,order:0,serve:0,speed:0,combo:0,tip:0,happy:0,vip:0,tk:0,mis:0,pen:0},rush:false,mis:0,misDone:false,tk:[],tkI:0,maxCombo:0,tips:0,served:0,lost:0,over:false,sheet:null};
-  if(!$('#tk')){const d=document.createElement('div');d.id='tk';d.className='tkbar';$('#board').appendChild(d)}$('#tk').innerHTML='';
+  if(!$('#tk')){const d=document.createElement('div');d.id='tk';d.className='tkbar';document.querySelector('#board .kitchen').appendChild(d)}$('#tk').innerHTML='';
   $('#floor').innerHTML=G.tables.map((t,i)=>`<div class="cell" data-t="${i}" role="button"></div>`).join('');
   {const f=$('#finger');if(f)f.hidden=true}
   if(!$('#banner')){const bn=document.createElement('div');bn.id='banner';bn.className='banner';bn.textContent='午餐高峰！分数 ×2';$('#board').appendChild(bn)}$('#board').classList.remove('rush');$('#time').classList.remove('rush');
@@ -750,7 +750,7 @@ function render(){
     el.className='cell'+(t.g&&t.g.vip?' vip':'')+(sg&&t.st==='free'&&t.cap>=sg.size?' fit':'')+(t.st==='want'?' want':'')+(t.st==='dirty'?' dirty':'');
   });
   $('#tk').innerHTML=G.tk.map(k=>`<button class="tkt${k.st==='cooking'?' ck':''}" data-k="${k.id}"><b>📦 外卖</b>${icon(k.dish)}<span>${DISH[k.dish].n}</span><em>${k.st==='new'?'点我下单':'拿菜来打包'}</em>${bar(1-(now-k.t)/k.lim)}</button>`).join('');
-  {const m=$('#misTxt');if(m)m.textContent=G.misDone?'✅ 完成！':`${G.mis}/${MIS.n}`}
+  document.querySelectorAll('#recBar #misTxt').forEach(m=>m.textContent=G.misDone?'✅ 完成！':`（${G.mis}/${MIS.n}）`);
   guide();
   $('#hint').textContent=G.tk.some(k=>k.st==='new')?'📦 外卖单！点外卖单下单，菜好了拿去外卖单打包':sg?`把 ${sg.size} 位客人带到空桌（亮起虚线的桌子坐得下，大小刚好分数最高）`
     :G.carry?`手上有「${DISH[G.carry.dish].n}」，送到点了它的那一桌`
