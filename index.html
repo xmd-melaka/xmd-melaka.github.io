@@ -308,10 +308,10 @@ body:not(.testing) .test{display:none!important}
   </div>
   <div class="card">
     <div class="fun" style="font-size:22px">奖品怎么拿？</div>
-    <div class="howp"><b>小吃</b><span>一局拿到 <b class="thv"></b> 分，就送你一张<b>小吃券</b>（会自动存进「我的券」）。<b>下次来店</b>给服务员扫，送 <b>芋圆冰</b> 或 <b>盐酥鸡</b>（二选一）。第二天起 14 天内有效，当次堂食满 RM30，每张单一份。</span></div>
+    <div class="howp"><b>小吃</b><span>一局拿到 <b class="thv"></b> 分，画面马上出现<b>小吃券</b>。给服务员扫，<b>当场送</b>一份 <b>芋圆冰</b> 或 <b>盐酥鸡</b>（二选一）。只限这一餐，玩完 3 小时内有效，账单满 RM30，每张单一份。</span></div>
     <div class="howp"><b>现金券</b><span>每个星期一中午公布上周前三名，我们会用 <b>WhatsApp</b> 把<b>现金券链接</b>发给你。30 天内来店结账时打开给服务员看，并出示得奖当周<b>消费满 RM30</b> 的单据。</span></div>
     <a class="snackprev" href="#voucher-snack"><img src="img/emblem.png" alt=""><span><b>达标小吃券</b> 长这样，点我看样本</span></a>
-    <p class="note" style="margin-top:10px">最后 20 秒是<b>午餐高峰</b>，所有分数 ×2！单局达到 <b id="thTxt"></b> 分，送一张小吃券，下次来店用（14 天内有效）。</p>
+    <p class="note" style="margin-top:10px">最后 20 秒是<b>午餐高峰</b>，所有分数 ×2！单局达到 <b id="thTxt"></b> 分，当场送一份小吃（芋圆冰或盐酥鸡）。</p>
   </div>
   <form class="card" id="form" novalidate>
     <div class="fun" style="font-size:22px">开始前登记</div>
@@ -338,7 +338,7 @@ body:not(.testing) .test{display:none!important}
         <li>参加资格：堂食单张账单消费满 RM30。</li><li><b>一张账单只算一个成绩为准</b>：同一张单多人玩，只能用其中一个成绩领奖；领奖时员工会登记单号，同一张单不能领两次。</li>
         <li>每个电话号码每天（马来西亚时间）有一局练习（不计分）和一局正式挑战；排行榜和小吃只算正式局，每周取个人最高分排名。</li>
         <li>每周一至周日计算，星期一中午公布得奖者，并以 WhatsApp 通知。</li>
-        <li>现金券以 WhatsApp 发送专属链接；使用时须出示比赛当周在本店消费满 RM30 的单据。</li><li>小吃券每天名额有限，送完即止；从第二天起 14 天内有效，下次来店堂食满 RM30 可兑换芋圆冰或盐酥鸡一份。</li><li>圣诞抽奖：12 月 1 日至 24 日，每天完成一局正式挑战得 1 次抽奖机会（同一天只算一次，来越多天机会越多）。参加抽奖不需额外消费。12 月 25 日在店内公开抽出 5 位，每位获得 RM50 圣诞礼物，以 WhatsApp 通知，12 月 31 日前来店领取，领奖不需消费。</li>
+        <li>现金券以 WhatsApp 发送专属链接；使用时须出示比赛当周在本店消费满 RM30 的单据。</li><li>小吃券每天名额有限，送完即止；只限这一餐即场兑换（玩完 3 小时内有效），账单满 RM30 可兑换芋圆冰或盐酥鸡一份。</li><li>圣诞抽奖：12 月 1 日至 24 日，每天完成一局正式挑战得 1 次抽奖机会（同一天只算一次，来越多天机会越多）。参加抽奖不需额外消费。12 月 25 日在店内公开抽出 5 位，每位获得 RM50 圣诞礼物，以 WhatsApp 通知，12 月 31 日前来店领取，领奖不需消费。</li>
         <li>现金券有效期 30 天，从下次来店开始使用；只限堂食，每张单限用一张，不能兑换现金，不能与其他优惠同时使用。</li>
         <li>得奖通知只用于本活动。只有勾选「愿意收到优惠消息」的玩家，才会收到西门町的优惠讯息，随时回复 STOP 即可取消。</li>
         <li>如发现作弊，西门町有权取消成绩及奖项。</li>
@@ -809,7 +809,7 @@ function end(){
     submitScore(s);
   }else if(s>=TH){
     const code='TEST-ONLY';
-    $('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="code">${code}</div><div class="note" style="margin:0">下次来店用 · 第二天起 14 天内有效 · 芋圆冰 / 盐酥鸡 二选一</div></div><p class="note">测试模式的券不会存。</p>`;
+    $('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="code">${code}</div><div class="note" style="margin:0">这一餐当场兑换（3 小时内） · 账单满 RM30 · 芋圆冰 / 盐酥鸡 二选一</div></div><p class="note">测试模式的券不会存。</p>`;
   }else{
     $('#reward').innerHTML=`<div class="fun" style="font-size:22px">差 ${TH-s} 分达标</div><p class="sub">单局达到 ${TH} 分就送一份小吃。小技巧：大小刚好的桌子分数最高，菜一出来就马上送，连续送对还有连击奖励。</p>`;
   }
@@ -819,7 +819,7 @@ function end(){
 let lastSub=null;
 async function submitScore(s){const g=G,args={p_play_id:PLAY_ID,p_score:s,p_served:g.served,p_lost:g.lost};lastSub=args;
   try{const r=await rpc('game_finish',args);
-    if(r.snack_code)$('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="vc-qr" id="snackQr" style="margin:8px auto;width:150px"></div><div class="code">${esc(r.snack_code)}</div><div class="note" style="margin:0">下次来店用 · 第二天起 14 天内有效 · 芋圆冰 / 盐酥鸡 二选一</div><p class="sub" style="margin:8px 0 0">✅ 已自动存进「<b>我的券</b>」，关掉也不怕。<br>下次来店，打开游戏页面 → 我的券，给服务员扫。</p></div><p class="note">截图保存这张券，或者稍后打开 <a href="${GAME_URL}#v-${esc(r.snack_code)}">券的链接</a>。</p>`;
+    if(r.snack_code)$('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="vc-qr" id="snackQr" style="margin:8px auto;width:150px"></div><div class="code">${esc(r.snack_code)}</div><div class="note" style="margin:0">这一餐当场兑换（3 小时内） · 账单满 RM30 · 芋圆冰 / 盐酥鸡 二选一</div><p class="sub" style="margin:8px 0 0"><b>现在就拿手机给服务员扫这个 QR 码。</b><br>✅ 券也自动存进「我的券」，不小心关掉也找得回。</p></div><p class="note">截图保存这张券，或者稍后打开 <a href="${GAME_URL}#v-${esc(r.snack_code)}">券的链接</a>。</p>`;
     else if(s>=TH)$('#reward').innerHTML='<div class="fun" style="font-size:22px">达标了，好厉害！</div><p class="sub">今天的小吃名额已经送完了，你的分数照样进排行榜，明天早点来挑战！</p>';
     else $('#reward').innerHTML=`<div class="fun" style="font-size:22px">差 ${TH-s} 分达标</div><p class="sub">单局达到 ${TH} 分就送一份小吃。小技巧：大小刚好的桌子分数最高，菜一出来就马上送，连续送对还有连击奖励。</p>`;
     if(r.snack_code){try{const q=qrcode(0,'M');q.addData(r.snack_code);q.make();$('#snackQr').innerHTML=q.createSvgTag({cellSize:4,margin:1})}catch(e){}}
@@ -858,14 +858,14 @@ function showVoucher(){
   $('#vc').classList.remove('real');$('#vDemo').hidden=false;
   const h=location.hash,snack=h==='#voucher-snack',rank=h==='#voucher-48'?2:h==='#voucher-28'?3:1,amt=['RM88','RM48','RM28'][rank-1];
   const wk=isoWeek(mon),code=snack?`XMD-SN-${String(dNow.getMonth()+1).padStart(2,'0')}${String(dNow.getDate()).padStart(2,'0')}-K7QX`:`XMD-W${wk}-${rank}-${['7K3Q','M2PD','X9TF'][rank-1]}`;
-  const exp=snack?new Date(dNow.getFullYear(),dNow.getMonth(),dNow.getDate()+15):new Date(dNow.getFullYear(),dNow.getMonth(),dNow.getDate()+30);
+  const exp=snack?dNow:new Date(dNow.getFullYear(),dNow.getMonth(),dNow.getDate()+30);
   $('#vType').textContent=snack?'小吃券 · FREE SNACK':'现金券 · CASH VOUCHER';
   $('#vAmt').textContent=snack?'小吃一份':amt;
   {const md=$('#vMedal');md.textContent=snack?'':String(rank);md.className='medal'+(rank>1?' r'+rank:'')}
   $('#vFor').textContent=snack?`出餐挑战达标奖 · ${fmt(dNow)}`:`出餐挑战 第 ${wk} 周 · 第 ${rank} 名得主`;
   $('#vCode').textContent=code;$('#vName').textContent=snack?'Jackson（012-***-6789）':['Ah Boy（012-***-5678）','小美（016-***-2231）','KK（017-***-9012）'][rank-1];
   $('#vExp').textContent=fmt(exp);
-  $('#vTerms').innerHTML=(snack?['下次来店才能用（第二天起）','14 天内有效','当次堂食满 RM30 才可兑换','芋圆冰或盐酥鸡，二选一','每张单限兑换一份','不能兑换现金，不能转让']:['有效期 30 天，从下次来店开始使用','只限堂食，每张单限用一张','不能兑换现金，不找零','不能与其他优惠同时使用','西门町保留最终解释权']).map(t=>`<li>${t}</li>`).join('');
+  $('#vTerms').innerHTML=(snack?['只限这一餐即场兑换，玩完 3 小时内有效','这一餐账单满 RM30 才可兑换','芋圆冰或盐酥鸡，二选一','每张单限兑换一份','不能兑换现金，不能转让']:['有效期 30 天，从下次来店开始使用','只限堂食，每张单限用一张','不能兑换现金，不找零','不能与其他优惠同时使用','西门町保留最终解释权']).map(t=>`<li>${t}</li>`).join('');
   try{$('#vQr').innerHTML='';if(window.qrcode){const q=qrcode(0,'M');q.addData(code);q.make();$('#vQr').innerHTML=q.createSvgTag({cellSize:4,margin:0})}}catch(e){}
   let used=null;try{used=JSON.parse(localStorage.getItem('xmd_v_'+code)||'null')}catch(e){}
   setUsed(code,used);show('voucher');window.scrollTo(0,0);
@@ -893,7 +893,7 @@ async function realVoucher(code){
   {const md=$('#vMedal');md.textContent=snack?'':String(v.rank);md.className='medal'+(v.rank>1?' r'+v.rank:'')}
   $('#vFor').textContent=snack?`出餐挑战达标奖 · ${fmt(new Date(v.issued_at))}`:`出餐挑战 第 ${+v.week_no} 周 · 第 ${v.rank} 名得主`;
   $('#vName').textContent=`${v.n}（${v.p}）`;$('#vExp').textContent=fmt(lastDay(v.expires_at));
-  $('#vTerms').innerHTML=(snack?['下次来店才能用（第二天起）','14 天内有效','当次堂食满 RM30 才可兑换','芋圆冰或盐酥鸡，二选一','每张单限兑换一份','不能兑换现金，不能转让']:[`有效期至 ${fmt(lastDay(v.expires_at))}`,'只限堂食，每张单限用一张','需出示得奖当周在本店消费满 RM30 的单据','一张账单只算一个成绩为准','不能兑换现金，不找零','不能与其他优惠同时使用']).map(t=>`<li>${esc(t)}</li>`).join('');
+  $('#vTerms').innerHTML=(snack?['只限这一餐即场兑换，玩完 3 小时内有效','这一餐账单满 RM30 才可兑换','芋圆冰或盐酥鸡，二选一','每张单限兑换一份','不能兑换现金，不能转让']:[`有效期至 ${fmt(lastDay(v.expires_at))}`,'只限堂食，每张单限用一张','需出示得奖当周在本店消费满 RM30 的单据','一张账单只算一个成绩为准','不能兑换现金，不找零','不能与其他优惠同时使用']).map(t=>`<li>${esc(t)}</li>`).join('');
   try{$('#vQr').innerHTML='';if(window.qrcode){const q=qrcode(0,'M');q.addData(v.code);q.make();$('#vQr').innerHTML=q.createSvgTag({cellSize:4,margin:0})}}catch(e){}
   saveV(v.code);setReal(v)}
 function setReal(v){const used=!!v.redeemed_at;$('#vc').classList.toggle('used',used);$('#vStamp').hidden=!used;
@@ -973,7 +973,7 @@ async function staffLookup(code){const box=$('#sRes');box.hidden=false;box.inner
     <tr><td>分数</td><td>${v.score??'-'}</td></tr>
     <tr><td><b>玩游戏时间</b></td><td><b>${v.played_at?esc(fullTime(v.played_at)):'-'}</b></td></tr>
     <tr><td>有效期至</td><td>${esc(fmt(lastDay(v.expires_at)))}</td></tr></table>
-    ${st==='ok'?`<div class="scheck"><b>兑换前看一眼：</b><br>${snack?'① 客人这一餐的单 <b>满 RM30</b><br>② 送 <b>芋圆冰</b> 或 <b>盐酥鸡</b>（客人选一样）':'① 客人拿出 <b>'+esc(fullTime(v.played_at))+'</b> 那天的单据，日期对得上、满 RM30<br>② 这一餐也要堂食'}</div>
+    ${st==='ok'?`<div class="scheck"><b>兑换前看一眼：</b><br>${snack?'① 玩游戏时间是 <b>今天、刚刚</b>（3 小时内）<br>② 客人这一餐的单 <b>满 RM30</b><br>③ 送 <b>芋圆冰</b> 或 <b>盐酥鸡</b>（客人选一样）':'① 客人拿出 <b>'+esc(fullTime(v.played_at))+'</b> 那天的单据，日期对得上、满 RM30<br>② 这一餐也要堂食'}</div>
     <label for="sBill">单号（最后 4 位就可以）</label><input type="text" id="sBill" inputmode="numeric" maxlength="20" autocomplete="off" style="font-size:22px;letter-spacing:2px"><p class="err" id="sBErr"></p>
     <button class="btn" type="button" id="sRedeem">确认兑换</button>`:''}
     <button class="btn alt" type="button" id="sNext">扫下一张</button>`;
