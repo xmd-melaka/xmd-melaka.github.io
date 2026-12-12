@@ -937,7 +937,7 @@ async function staffLookup(code){const box=$('#sRes');box.hidden=false;box.inner
     $('#sRedeem').disabled=true;
     try{const r=await rpc('game_redeem',{p_code:v.code,p_pin:SPIN,p_bill:b});
       if(r.error){$('#sRedeem').disabled=false;$('#sBErr').textContent={bad_pin:'PIN 已失效，请重新登入',need_bill:'请输入单号',bill_used:'这张单已经领过奖了（'+(r.other||'')+'）',already_redeemed:'这张券已经用过了',expired:'这张券已过期'}[r.error]||r.error;if(r.error==='bad_pin')$('#sOut').click();return}
-      audio();sfx('cash');staffLookup(v.code)}
+      audio();sfx('cash');await staffLookup(v.code);const pos=document.createElement('div');pos.className='scheck';pos.style.background='#e7f6ea';pos.innerHTML=`<b>✅ 兑换成功！现在请在 POS 操作：</b><br>${snack?'加一份小吃，价钱打 0（免费）':'这张单扣 RM'+v.amount}<br>备注写券号：<b>${esc(v.code)}</b>`;box.insertBefore(pos,box.children[1])}
     catch(e){$('#sRedeem').disabled=false;$('#sBErr').textContent=e.code==='locked'?'PIN 错太多次，请 10 分钟后再试':NETMSG}}}
 function route(){if(location.hash!=='#staff')stopCam();if(location.hash==='#staff'){show('staff');window.scrollTo(0,0);if(SPIN)staffIn();return}if(location.hash==='#admin'){show('admin');window.scrollTo(0,0);if(APIN&&$('#aBody').hidden)loadAdmin();return}if(location.hash.startsWith('#v-')){realVoucher(decodeURIComponent(location.hash.slice(3)));return}if(location.hash==='#rank'){$('#voucher').hidden=true;show('start');tab('rank');window.scrollTo(0,0);return}if(location.hash.startsWith('#voucher'))showVoucher();else if(!$('#voucher').hidden||!$('#admin').hidden||!$('#staff').hidden){show('start');tab('play')}}
 window.addEventListener('hashchange',route);window.addEventListener('load',route);
