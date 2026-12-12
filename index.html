@@ -276,6 +276,14 @@ body:not(.testing) .test{display:none!important}
 .xmascard{background:linear-gradient(180deg,#eaf6ee,#fff)}.lbx{list-style:none;padding:0;margin:0}.lbx li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06)}.lbx li.me{background:#fff6da}.lbx .rk{width:26px;text-align:center;font-weight:800}.lbx li>span:nth-child(2){flex:1}.lbx small{display:block;opacity:.6;font-size:12px}
 .stime{font-size:17px;margin-top:6px}.sres.wait{background:#fff3d6}.rep{white-space:pre-wrap;font:14px/1.6 inherit;background:#f6f6f6;border-radius:10px;padding:10px;margin:8px 0}
 .drawstage{font-size:34px;font-weight:800;text-align:center;padding:18px 8px;margin:8px 0;border-radius:14px;background:linear-gradient(135deg,#0f6b3a,#c8102e);color:#fff;min-height:44px}
+.santa{position:absolute;top:-10px;right:-6px;font-size:22px;z-index:3;animation:bob .6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes bob{to{transform:translateY(-4px) rotate(8deg)}}
+.grp.vip{border-color:#C8102E;box-shadow:0 0 0 3px #FFD54A,0 0 14px #FFD54A}.grp.vip b{color:#C8102E}
+.cell.vip{box-shadow:inset 0 0 0 3px #FFD54A,0 0 12px #FFD54A}
+.tkbar{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:6px;z-index:6}
+.tkt{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:84px;padding:6px 4px 10px;border-radius:12px;border:2px dashed #C8102E;background:#FFF8E6;font:inherit;font-size:12px;color:#3A2416;cursor:pointer;animation:tkin .35s ease-out}
+.tkt .di{width:38px;height:38px;border-radius:8px;object-fit:cover}.tkt em{font-style:normal;font-weight:700;color:#C8102E}.tkt.ck{border-style:solid}.tkt .bar{bottom:3px;left:8%;right:8%}
+@keyframes tkin{from{transform:translateY(-20px) scale(.8);opacity:0}}
 </style>
 </head>
 <body>
@@ -296,6 +304,7 @@ body:not(.testing) .test{display:none!important}
   <div class="card">
     <div class="fun" style="font-size:22px">怎么玩？4 步就会</div>
     <ol class="steps" id="steps"></ol>
+    <p class="tipline">🆕 <b>🎅 圣诞老人 VIP</b> 分数 ×3，但只等 5 秒！<b>📦 外卖单</b> 要赶在时间内打包。<b>🎯 今日任务</b> 完成多 +100 分。</p>
     <p class="tipline">第一次玩？先选「<b>练习一局</b>」，画面上会有<b>手指</b>教你下一步点哪里。</p>
   </div>
   <div class="card">
@@ -486,7 +495,9 @@ async function loadMyV(){const box=$('#myV');const cs=myCodes();if(!cs.length){b
     return `<a class="myv${v.redeemed_at||v.expired?' dim':''}" href="#v-${esc(v.code)}"><b>${sn?'小吃券':'RM'+v.amount+' 现金券'}</b><span>${stt}${!v.redeemed_at&&!v.expired?' · 到 '+esc(fmt(lastDay(v.expires_at))):''}</span><i>打开 ›</i></a>`};
   $('#myVList').innerHTML=live.map(row).join('')+old.map(row).join('')}
 function recall(){try{return JSON.parse(localStorage.getItem('xmd_me')||'null')}catch(e){return null}}
-const TH=900, QP=11, qp=g=>g.size>=7?18:g.size>=5?14:QP, WP=9, FP=24, GAME=90;
+const TH=900, QP=11, VQ=5, VW=5, VF=16, qp=g=>g.vip?VQ:g.size>=7?18:g.size>=5?14:QP, WP=9, FP=24, GAME=90;
+const wpOf=t=>t.g&&t.g.vip?VW:WP, fpOf=t=>t.g&&t.g.vip?VF:FP;
+let MIS={d:null,n:3,b:100};
 const DISH={lrf:{n:'卤肉饭',c:3},zb:{n:'抓饼',c:3.5},ysj:{n:'盐酥鸡',c:4},sbj:{n:'三杯鸡',c:5},wh:{n:'卤五花肉',c:4.5},mx:{n:'蚵仔面线',c:3.5},xhb:{n:'巧克力雪花冰',c:3},
   qtb:{n:'青提雪花冰',c:3},ycj:{n:'药材鸡',c:5},hg:{n:'经典火锅',c:5},ts:{n:'厚切土司',c:3},sd:{n:'水果苏打',c:2.5},ay:{n:'爱玉冰',c:2.5},dg:{n:'地瓜条',c:3.5},tbl:{n:'甜不辣',c:3.5},jp:{n:'XXL鸡排',c:4.5},jzg:{n:'炸金针菇',c:3.5}};
 const ALL=Object.keys(DISH),PER=7;
@@ -557,7 +568,7 @@ async function renderRank(){
 }
 loadMyV();
 $('#goPlay').addEventListener('click',()=>{tab('play');window.scrollTo(0,0)});
-let REC;function setRec(mode='off'){DK=pickMenu(mode);REC=DK[hash('rec'+(mode==='prac'?'p':'')+dayKey)%DK.length];const h=`${icon(REC)}<span>今日推荐：<b>${DISH[REC].n}</b><br>游戏里送这道菜，分数 ×2</span>`;$('#recBar').innerHTML=h;if(mode!=='prac')$('#recStart').innerHTML=h}
+let REC;function setRec(mode='off'){DK=pickMenu(mode);REC=DK[hash('rec'+(mode==='prac'?'p':'')+dayKey)%DK.length];{let mi=hash('mis'+(mode==='prac'?'p':'')+dayKey)%DK.length;if(DK[mi]===REC)mi=(mi+1)%DK.length;MIS.d=DK[mi]}const h=`${icon(REC)}<span>今日推荐：<b>${DISH[REC].n}</b> 分数 ×2<br>🎯 今日任务：送出 ${MIS.n} 份<b>${DISH[MIS.d].n}</b> <b>+${MIS.b}</b> <span id="misTxt"></span></span>`;$('#recBar').innerHTML=h;if(mode!=='prac')$('#recStart').innerHTML=h}
 const TEST=location.hash==='#test';document.body.classList.toggle('testing',TEST);
 const DAY=24*3600e3;
 const norm=v=>{let x=v.replace(/\D/g,'');if(x.startsWith('60'))x=x.slice(1);return x};
@@ -599,6 +610,15 @@ function makeLevel(mode){const r=rng(hash((mode==='prac'?'prac':'xmd')+dayKey));
     else if(size>=5){if(t-lastMid<8||t-lastBig<8)size=3;else lastMid=t}
     L.push({id:++id,at:t,size,dish:DK[Math.floor(r()*DK.length)],color:COLORS[Math.floor(r()*COLORS.length)]});
     t+=t>=GAME-20?2.6+r()*1.2:Math.max(3.2,6.6-3*(t/GAME))+r()*1.6}
+  /* 🎅 圣诞老人 VIP：3 组，分散在 12 秒之后 */
+  const cand=L.filter(g=>g.at>=12&&g.at<=GAME-10);const step=Math.floor(cand.length/3)||1;
+  for(let k=0;k<3&&k*step<cand.length;k++){const g=cand[k*step+Math.floor(r()*Math.max(1,step-1))]||cand[k*step];if(g){g.vip=true;g.size=2;g.color='#C8102E'}}
+  /* 今日任务的菜至少出现 5 次 */
+  let have=L.filter(g=>g.dish===MIS.d).length;
+  for(let tries=0;have<5&&tries<200;tries++){const g=L[Math.floor(r()*L.length)];if(g.dish!==MIS.d){g.dish=MIS.d;have++}}
+  /* 📦 外卖单：3 张 */
+  const TK=[22+r()*6,46+r()*6,66+r()*5].map((at,k)=>({id:k+1,at,dish:DK[Math.floor(r()*DK.length)]}));
+  L.tk=TK;
   return L}
 
 setRec();
@@ -663,7 +683,8 @@ async function start(mode){
   const m=$('#mode');m.textContent=mode==='prac'?'练习局':'正式局';m.className='chip'+(mode==='off'?' off':'');
   setRec(mode);
   G={mode,t0:performance.now(),now:0,level:makeLevel(mode),li:0,queue:[],tables:TABLES.map(t=>({...t,st:'free',g:null})),pass:[],cook:[],carry:null,sel:null,score:0,combo:0,
-     st:{seat:0,order:0,serve:0,speed:0,combo:0,tip:0,happy:0,pen:0},rush:false,maxCombo:0,tips:0,served:0,lost:0,over:false,sheet:null};
+     st:{seat:0,order:0,serve:0,speed:0,combo:0,tip:0,happy:0,vip:0,tk:0,mis:0,pen:0},rush:false,mis:0,misDone:false,tk:[],tkI:0,maxCombo:0,tips:0,served:0,lost:0,over:false,sheet:null};
+  if(!$('#tk')){const d=document.createElement('div');d.id='tk';d.className='tkbar';$('#board').appendChild(d)}$('#tk').innerHTML='';
   $('#floor').innerHTML=G.tables.map((t,i)=>`<div class="cell" data-t="${i}" role="button"></div>`).join('');
   {const f=$('#finger');if(f)f.hidden=true}
   if(!$('#banner')){const bn=document.createElement('div');bn.id='banner';bn.className='banner';bn.textContent='午餐高峰！分数 ×2';$('#board').appendChild(bn)}$('#board').classList.remove('rush');$('#time').classList.remove('rush');
@@ -682,14 +703,16 @@ function tick(){
   const now=(performance.now()-G.t0)/1000;G.now=now;
   if(now>=GAME){end();return}
   if(!G.rush&&now>=GAME-20){G.rush=true;$('#board').classList.add('rush');$('#time').classList.add('rush');const bn=$('#banner');bn.classList.remove('on');void bn.offsetWidth;bn.classList.add('on');sfx('rush');speak('午餐高峰，加油');}
-  while(G.li<G.level.length&&G.level[G.li].at<=now){const g=G.level[G.li++];if(G.queue.length<4){G.queue.push({...g,t:now});sfx('welcome');speak('欢迎光临');say('欢迎光临！');const d=$('.door');d.classList.remove('ding');void d.offsetWidth;d.classList.add('ding')}}
-  for(const g of G.queue.slice()) if(now-g.t>qp(g)){G.queue=G.queue.filter(x=>x!==g);if(G.sel===g.id)G.sel=null;G.lost++;bad($('#queue'),20,'客人等太久走了')}
+  while(G.li<G.level.length&&G.level[G.li].at<=now){const g=G.level[G.li++];if(G.queue.length<4){G.queue.push({...g,t:now});sfx('welcome');if(g.vip){speak('圣诞老人来了，快');say('🎅 VIP！快带位！');sfx('tip')}else{speak('欢迎光临');say('欢迎光临！')}const d=$('.door');d.classList.remove('ding');void d.offsetWidth;d.classList.add('ding')}}
+  for(const g of G.queue.slice()) if(now-g.t>qp(g)){G.queue=G.queue.filter(x=>x!==g);if(G.sel===g.id)G.sel=null;G.lost++;bad($('#queue'),g.vip?30:20,g.vip?'圣诞老人走了':'客人等太久走了')}
   G.tables.forEach((t,i)=>{
     if(t.st==='seated'&&now-t.t>1.5){t.st='want';t.t=now}
-    else if(t.st==='want'&&now-t.t>WP)leave(i,'没人点单，走了')
-    else if(t.st==='wait'&&now-t.orderT>FP)leave(i,'等菜太久，走了')
+    else if(t.st==='want'&&now-t.t>wpOf(t))leave(i,'没人点单，走了')
+    else if(t.st==='wait'&&now-t.orderT>fpOf(t))leave(i,'等菜太久，走了')
     else if(t.st==='eat'&&now-t.t>5){t.st='dirty';t.t=now;t.g=null;{const n=add(5,'happy');pop(cellEl(i),`+${n} 买单，谢谢光临`)};sfx('cash');coin(cellEl(i))}
   });
+  const TKL=G.level.tk||[];while(G.tkI<TKL.length&&TKL[G.tkI].at<=now){const k=TKL[G.tkI++];G.tk.push({id:k.id,dish:k.dish,t:now,lim:10+DISH[k.dish].c,st:'new'});sfx('rush');say('📦 外卖单来了！');speak('外卖单')}
+  for(const k of G.tk.slice()) if(now-k.t>k.lim){G.tk=G.tk.filter(x=>x!==k);bad($('#tk'),25,'外卖超时')}
   for(const c of G.cook.slice()) if(now>=c.ready){G.cook=G.cook.filter(x=>x!==c);G.pass.push({uid:c.uid,dish:c.dish});if(G.pass.length>4)G.pass.shift()}
   render();
 }
@@ -714,20 +737,22 @@ function render(){
   const wh=$('#waiter .hold');if(wh)wh.innerHTML=G.carry?icon(G.carry.dish):'';const h=$('#hand');h.classList.toggle('on',!!G.carry);h.innerHTML=G.carry?`${icon(G.carry.dish)}<span>${DISH[G.carry.dish].n}</span>`:'手上：空';
   $('#pass').innerHTML=G.pass.map(p=>`<button class="plate" data-p="${p.uid}" aria-label="${DISH[p.dish].n}">${icon(p.dish)}<span class="pl">${DISH[p.dish].n}</span></button>`).join('');
   $('#cook').innerHTML=G.cook.map(c=>`<span class="ck">${icon(c.dish)}<i><b style="width:${Math.min(100,(1-(c.ready-now)/DISH[c.dish].c)*100).toFixed(0)}%"></b></i></span>`).join('')||'<span class="ck" style="opacity:.6">等单中…</span>';
-  $('#queue').innerHTML=G.queue.map(g=>`<div class="grp${g.id===G.sel?' sel':''}" data-q="${g.id}" role="button">${ppl(g.size,g.color,'q')}<b>${g.size} 位</b>${bar(1-(now-g.t)/qp(g))}</div>`).join('')||'<span class="note" style="margin:0">门口暂时没有客人</span>';
+  $('#queue').innerHTML=G.queue.map(g=>`<div class="grp${g.id===G.sel?' sel':''}${g.vip?' vip':''}" data-q="${g.id}" role="button">${g.vip?'<span class="santa">🎅</span>':''}${ppl(g.size,g.color,'q')}<b>${g.vip?'VIP ×3':g.size+' 位'}</b>${bar(1-(now-g.t)/qp(g))}</div>`).join('')||'<span class="note" style="margin:0">门口暂时没有客人</span>';
   G.tables.forEach((t,i)=>{
     const el=cellEl(i),shape=t.cap===2?'round':t.cap>=8?'big':t.cap===6?'long':'sq';
     let x=`<div class="tb ${shape}"><b>${t.id}</b><small>${t.cap}人桌</small></div>`;
-    if(t.g){x+=ppl(t.g.size,t.g.color);
-      if(t.st==='want')x+=`<span class="bub want${t.dish===REC?' isrec':''}">${icon(t.dish)}<span class="bn">${DISH[t.dish].n}</span></span>`+bar(1-(now-t.t)/WP);
-      else if(t.st==='wait')x+=`<span class="bub dim${t.dish===REC?' isrec':''}">${icon(t.dish)}<span class="bn">${DISH[t.dish].n}</span></span>`+bar(1-(now-t.orderT)/FP);
+    if(t.g){x+=ppl(t.g.size,t.g.color);if(t.g.vip)x+='<span class="santa">🎅</span>';
+      if(t.st==='want')x+=`<span class="bub want${t.dish===REC?' isrec':''}">${icon(t.dish)}<span class="bn">${DISH[t.dish].n}</span></span>`+bar(1-(now-t.t)/wpOf(t));
+      else if(t.st==='wait')x+=`<span class="bub dim${t.dish===REC?' isrec':''}">${icon(t.dish)}<span class="bn">${DISH[t.dish].n}</span></span>`+bar(1-(now-t.orderT)/fpOf(t));
       else if(t.st==='eat')x+=`<span class="bub">${icon(t.dish)}<span class="bn">好吃！</span></span>`;}
     if(t.st==='dirty')x+=`<span class="bub dirty"><svg viewBox="0 0 40 40" style="width:40px;height:40px"><ellipse cx="20" cy="28" rx="14" ry="5" fill="#E2CFB2"/><path d="M8 22Q10 32 20 32Q30 32 32 22Z" fill="#fff" stroke="#B9A48A"/><path d="M12 14Q14 22 20 22Q26 22 28 14Z" fill="#fff" stroke="#B9A48A"/><path d="M24 6l6 12M27 5l6 12" stroke="#8A5A36" stroke-width="2"/></svg><span class="bn">要收桌</span></span>`;
     el.innerHTML=x;
-    el.className='cell'+(sg&&t.st==='free'&&t.cap>=sg.size?' fit':'')+(t.st==='want'?' want':'')+(t.st==='dirty'?' dirty':'');
+    el.className='cell'+(t.g&&t.g.vip?' vip':'')+(sg&&t.st==='free'&&t.cap>=sg.size?' fit':'')+(t.st==='want'?' want':'')+(t.st==='dirty'?' dirty':'');
   });
+  $('#tk').innerHTML=G.tk.map(k=>`<button class="tkt${k.st==='cooking'?' ck':''}" data-k="${k.id}"><b>📦 外卖</b>${icon(k.dish)}<span>${DISH[k.dish].n}</span><em>${k.st==='new'?'点我下单':'拿菜来打包'}</em>${bar(1-(now-k.t)/k.lim)}</button>`).join('');
+  {const m=$('#misTxt');if(m)m.textContent=G.misDone?'✅ 完成！':`${G.mis}/${MIS.n}`}
   guide();
-  $('#hint').textContent=sg?`把 ${sg.size} 位客人带到空桌（亮起虚线的桌子坐得下，大小刚好分数最高）`
+  $('#hint').textContent=G.tk.some(k=>k.st==='new')?'📦 外卖单！点外卖单下单，菜好了拿去外卖单打包':sg?`把 ${sg.size} 位客人带到空桌（亮起虚线的桌子坐得下，大小刚好分数最高）`
     :G.carry?`手上有「${DISH[G.carry.dish].n}」，送到点了它的那一桌`
     :G.tables.some(t=>t.st==='want')?'有客人举手了，点那一桌帮他们点单'
     :G.tables.some(t=>t.st==='dirty')?'有桌子还没收拾，点一下收桌，下一组客人才能坐'
@@ -740,8 +765,15 @@ $('#board').addEventListener('pointerdown',e=>{
   const q=e.target.closest('[data-q]'),p=e.target.closest('[data-p]'),c=e.target.closest('[data-t]');
   if(q){const id=+q.dataset.q;G.sel=G.sel===id?null:id;walkTo(q,.5);sfx('pick');render();return}
   if(p){const pl=G.pass.find(x=>x.uid===+p.dataset.p);if(!pl)return;walkTo(p,.5);sfx('pick');if(G.carry)G.pass.push(G.carry);G.pass=G.pass.filter(x=>x!==pl);G.carry=pl;render();return}
+  const k=e.target.closest('[data-k]');if(k){tapTk(+k.dataset.k);return}
   if(c)tapTable(+c.dataset.t);
 });
+function misHit(el,dish){if(G.misDone||dish!==MIS.d)return;G.mis++;if(G.mis>=MIS.n){G.misDone=true;G.score+=MIS.b;G.st.mis+=MIS.b;setTimeout(()=>{pop(el,`🎯 今日任务完成 +${MIS.b}`);sfx('tip');say('任务完成！')},350)}}
+function tapTk(id){const k=G.tk.find(x=>x.id===id),el=$('#tk');if(!k)return;
+  if(k.st==='new'){k.st='cooking';G.cook.push({uid:++uid,dish:k.dish,ready:G.now+DISH[k.dish].c});const n=add(5,'tk');pop(el,`+${n} 外卖下单`);sfx('good');render();return}
+  if(G.carry&&G.carry.dish===k.dish){G.carry=null;G.tk=G.tk.filter(x=>x!==k);const n=add(40,'tk');G.served++;pop(el,`+${n} 外卖打包好了！`);sfx('good');setTimeout(()=>{sfx('tip');coin(el)},250);say('外卖准时！');misHit(el,k.dish);render();return}
+  if(G.carry){bad(el,10,'外卖装错了');render();return}
+  flash(el,'等菜好了，拿来这里打包')}
 function tapTable(i){
   const t=G.tables[i],el=cellEl(i),now=G.now;walkTo(el);
   if(G.sel!=null&&t.st==='dirty'){flash(el,'先收桌');return}
@@ -749,17 +781,17 @@ function tapTable(i){
     const g=G.queue.find(x=>x.id===G.sel);if(!g){G.sel=null;render();return}
     if(g.size>t.cap){flash(el,'坐不下');return}
     G.queue=G.queue.filter(x=>x!==g);G.sel=null;Object.assign(t,{g,st:'seated',t:now,dish:g.dish});
-    const n0=t.cap-g.size<=2?10:4,n=add(n0,'seat');sfx('good');say('这边请～');pop(el,n0===10?`+${n} 入座`:`+${n} 大桌有点浪费`);render();return}
+    const n0=t.cap-g.size<=2?10:4;let n=add(n0,'seat');if(g.vip){n+=add(n0*2,'vip')}sfx('good');say('这边请～');pop(el,n0===10?`+${n} 入座`:`+${n} 大桌有点浪费`);render();return}
   if(t.st==='dirty'){t.st='free';sfx('pick');say('收好了！');pop(el,'收桌 ✓');render();return}
   if(t.st==='want'){openSheet(i);return}
   if(G.carry){
     if(t.st==='wait'&&t.dish===G.carry.dish){
       G.carry=null;t.st='eat';t.t=now;const secs=now-t.orderT;
       const rec=t.dish===REC?2:1,sp0=Math.round(15*Math.max(0,Math.min(1,(18-secs)/10)));
-      let tot=add(20*rec,'serve')+add(sp0*rec,'speed');G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);G.served++;
+      let tot=add(20*rec,'serve')+add(sp0*rec,'speed');const vip=t.g&&t.g.vip;if(vip)tot+=add((20+sp0)*rec*2,'vip');misHit(el,t.dish);G.combo++;G.maxCombo=Math.max(G.maxCombo,G.combo);G.served++;
       let cb=0;if(G.combo>=3){cb=add(5,'combo');tot+=cb}
       let tip=0;if(secs<8){G.tips++;tip=add(5,'tip');tot+=tip;setTimeout(()=>{sfx('tip');coin(el)},250)}
-      pop(el,`+${tot} 送达${rec>1?' 推荐菜×2':''}${cb?' 连击!':''}${tip?' 小费!':''}`);sfx('good');say(tip?'谢谢小费！':'请慢用～');render()}
+      pop(el,`+${tot} 送达${vip?' 🎅×3':''}${rec>1?' 推荐菜×2':''}${cb?' 连击!':''}${tip?' 小费!':''}`);sfx('good');say(tip?'谢谢小费！':'请慢用～');render()}
     else{bad(el,15,'送错了');render()}
     return}
   if(t.st==='free')flash(el,G.sel!=null?'':'先点门口的客人');
@@ -777,7 +809,7 @@ $('#sheet').addEventListener('pointerdown',e=>{
   if(e.target.closest('#sx')){closeSheet();return}
   const b=e.target.closest('[data-d]');if(!b)return;
   const i=G.sheet,t=G.tables[i];if(t.st!=='want'){closeSheet();return}
-  if(b.dataset.d===t.dish){const on=add(10,'order');t.st='wait';t.orderT=G.now;G.cook.push({uid:++uid,dish:t.dish,ready:G.now+DISH[t.dish].c});pop(cellEl(i),`+${on} 点单`);sfx('good');closeSheet();render()}
+  if(b.dataset.d===t.dish){let on=add(10,'order');if(t.g&&t.g.vip)on+=add(20,'vip');t.st='wait';t.orderT=G.now;G.cook.push({uid:++uid,dish:t.dish,ready:G.now+DISH[t.dish].c});pop(cellEl(i),`+${on} 点单`);sfx('good');closeSheet();render()}
   else{bad(cellEl(i),10,'点错了');t.t-=3;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
 });
 
@@ -799,7 +831,7 @@ function end(){
   $('#shareMsg').textContent='';
   $('#shareBtn').onclick=async()=>{try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){}copyTxt(txt)};
   $('#copyBtn').onclick=()=>copyTxt(txt);
-  $('#breakdown').innerHTML=[['入座',st.seat],['点单',st.order],['送菜',st.serve],['速度奖励',st.speed],['连击奖励',st.combo],['小费',st.tip],['满意离开',st.happy],['扣分',st.pen]]
+  $('#breakdown').innerHTML=[['入座',st.seat],['点单',st.order],['送菜',st.serve],['速度奖励',st.speed],['连击奖励',st.combo],['小费',st.tip],['满意离开',st.happy],['🎅 圣诞老人 VIP',st.vip],['📦 外卖',st.tk],['🎯 今日任务',st.mis],['扣分',st.pen]]
     .map(([a,b])=>`<tr><td>${a}</td><td>${b>0?'+':''}${b}</td></tr>`).join('')+`<tr><td><b>总分</b></td><td><b>${s}</b></td></tr>`;
   if(prac){
     $('#reward').innerHTML=`<div class="fun" style="font-size:22px">练习完成！</div><p class="sub">${s>=TH?`这个分数在正式局就达标了（${TH} 分），`:`正式局达到 ${TH} 分就送一份小吃，`}正式局的客人顺序会不一样，只有一次机会，准备好再开始。</p>`;
