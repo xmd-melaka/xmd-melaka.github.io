@@ -321,7 +321,7 @@ body:not(.testing) .test{display:none!important}
     <p class="note" id="levelTxt"></p>
     <details><summary>活动条款</summary>
       <ul style="padding-left:18px;margin:6px 0">
-        <li>参加资格：堂食单张账单消费满 RM30。</li><li><b>一张账单只算一个成绩为准</b>：同一张单多人玩，只以其中一个成绩计算排名和奖品。</li>
+        <li>参加资格：堂食单张账单消费满 RM30。</li><li><b>一张账单只算一个成绩为准</b>：同一张单多人玩，只能用其中一个成绩领奖；领奖时员工会登记单号，同一张单不能领两次。</li>
         <li>每个电话号码每天（马来西亚时间）有一局练习（不计分）和一局正式挑战；排行榜和小吃只算正式局，每周取个人最高分排名。</li>
         <li>每周一至周日计算，星期一中午公布得奖者，并以 WhatsApp 通知。</li>
         <li>现金券以 WhatsApp 发送专属链接；使用时须出示比赛当周在本店消费满 RM30 的单据。</li><li>小吃券每天名额有限，送完即止。</li>
@@ -783,11 +783,11 @@ async function submitScore(s){const g=G,args={p_play_id:PLAY_ID,p_score:s,p_serv
 }
 const hm=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 function redeemModal(code,done){const m=$('#modal');m.hidden=false;
-  m.innerHTML=`<form class="card" id="rF"><div class="fun" style="font-size:22px">员工确认兑换</div><p class="sub" style="margin:4px 0 0">券号：<b>${esc(code)}</b></p><label for="rBill">单号（可不填）</label><input type="text" id="rBill" inputmode="numeric" maxlength="12"><label for="rPin">员工 PIN</label><input type="password" id="rPin" inputmode="numeric" maxlength="6" autocomplete="off"><p class="err" id="rErr"></p><button class="btn" id="rGo">确认兑换</button><button class="btn alt" type="button" id="rX">取消</button></form>`;
+  m.innerHTML=`<form class="card" id="rF"><div class="fun" style="font-size:22px">员工确认兑换</div><p class="sub" style="margin:4px 0 0">券号：<b>${esc(code)}</b></p><label for="rBill">这张账单的单号（必填）</label><input type="text" id="rBill" maxlength="20" autocomplete="off"><label for="rPin">员工 PIN</label><input type="password" id="rPin" inputmode="numeric" maxlength="6" autocomplete="off"><p class="err" id="rErr"></p><button class="btn" id="rGo">确认兑换</button><button class="btn alt" type="button" id="rX">取消</button></form>`;
   $('#rPin').focus();$('#rX').onclick=()=>m.hidden=true;
   $('#rF').onsubmit=async e=>{e.preventDefault();const go=$('#rGo');go.disabled=true;$('#rErr').textContent='';
     try{const r=await rpc('game_redeem',{p_code:code,p_pin:$('#rPin').value,p_bill:$('#rBill').value});
-      const msg={bad_pin:'PIN 不对，请再试一次',already_redeemed:'这张券已经用过了',expired:'这张券已经过期',no_voucher:'找不到这张券'}[r.error];
+      const msg={bad_pin:'PIN 不对，请再试一次',already_redeemed:'这张券已经用过了',expired:'这张券已经过期',no_voucher:'找不到这张券',need_bill:'请输入账单单号',bill_used:'这张单已经领过奖了（一张账单只算一个成绩）'}[r.error];
       if(r.error){$('#rErr').textContent=msg||r.error;go.disabled=false;if(r.error==='already_redeemed'&&r.v){m.hidden=true;done(r.v)}return}
       m.hidden=true;done(r.v);audio();sfx('cash')}
     catch(e){$('#rErr').textContent=e.code==='locked'?'PIN 错太多次，请 10 分钟后再试':NETMSG;go.disabled=false}}}
