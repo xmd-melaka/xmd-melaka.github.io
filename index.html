@@ -301,7 +301,7 @@ body:not(.testing) .test{display:none!important}
   </div>
   <div class="card">
     <div class="fun" style="font-size:22px">奖品怎么拿？</div>
-    <div class="howp"><b>小吃</b><span>一局拿到 <b class="thv"></b> 分，画面会出现<b>小吃券</b>。拿手机给服务员看，当场送一份。（只限当天，账单满 RM30，每张单一份）</span></div>
+    <div class="howp"><b>小吃</b><span>一局拿到 <b class="thv"></b> 分，画面会出现<b>小吃券</b>。拿手机给服务员看，当场送一份。（只限这一餐即场兑换，账单满 RM30，每张单一份）</span></div>
     <div class="howp"><b>现金券</b><span>每个星期一中午公布上周前三名，我们会用 <b>WhatsApp</b> 把<b>现金券链接</b>发给你。30 天内来店结账时打开给服务员看，并出示得奖当周<b>消费满 RM30</b> 的单据。</span></div>
     <a class="snackprev" href="#voucher-snack"><img src="img/emblem.png" alt=""><span><b>达标小吃券</b> 长这样，点我看样本</span></a>
     <p class="note" style="margin-top:10px">最后 20 秒是<b>午餐高峰</b>，所有分数 ×2！单局达到 <b id="thTxt"></b> 分，当场送一份小吃（只限当天在店内兑换，每张单一份）。</p>
@@ -782,7 +782,7 @@ function end(){
     submitScore(s);
   }else if(s>=TH){
     const code='TEST-ONLY';
-    $('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="code">${code}</div><div class="note" style="margin:0">${dayKey} · 只限今天在店内兑换 · 账单满 RM30 · 每张单限一份</div><div id="redeemBox"><button class="btn" id="redeem">请服务员确认兑换</button></div></div><p class="note">试玩版员工 PIN：1234</p>`;
+    $('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="code">${code}</div><div class="note" style="margin:0">这一餐即场兑换（3 小时内有效） · 账单满 RM30 · 每张单限一份</div><div id="redeemBox"><button class="btn" id="redeem">请服务员确认兑换</button></div></div><p class="note">试玩版员工 PIN：1234</p>`;
     $('#redeem').addEventListener('click',pinModal);
   }else{
     $('#reward').innerHTML=`<div class="fun" style="font-size:22px">差 ${TH-s} 分达标</div><p class="sub">单局达到 ${TH} 分就送一份小吃。小技巧：大小刚好的桌子分数最高，菜一出来就马上送，连续送对还有连击奖励。</p>`;
@@ -793,7 +793,7 @@ function end(){
 let lastSub=null;
 async function submitScore(s){const g=G,args={p_play_id:PLAY_ID,p_score:s,p_served:g.served,p_lost:g.lost};lastSub=args;
   try{const r=await rpc('game_finish',args);
-    if(r.snack_code)$('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="vc-qr" id="snackQr" style="margin:8px auto;width:150px"></div><div class="code">${esc(r.snack_code)}</div><div class="note" style="margin:0">${dayKey} · 只限今天在店内兑换 · 账单满 RM30 · 每张单一份</div><div id="redeemBox"><button class="btn" id="redeem">请服务员确认兑换</button></div></div><p class="note">截图保存这张券，或者稍后打开 <a href="${GAME_URL}#v-${esc(r.snack_code)}">券的链接</a>。</p>`;
+    if(r.snack_code)$('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="vc-qr" id="snackQr" style="margin:8px auto;width:150px"></div><div class="code">${esc(r.snack_code)}</div><div class="note" style="margin:0">这一餐即场兑换（3 小时内有效） · 账单满 RM30 · 每张单一份</div><div id="redeemBox"><button class="btn" id="redeem">请服务员确认兑换</button></div></div><p class="note">截图保存这张券，或者稍后打开 <a href="${GAME_URL}#v-${esc(r.snack_code)}">券的链接</a>。</p>`;
     else if(s>=TH)$('#reward').innerHTML='<div class="fun" style="font-size:22px">达标了，好厉害！</div><p class="sub">今天的小吃名额已经送完了，你的分数照样进排行榜，明天早点来挑战！</p>';
     else $('#reward').innerHTML=`<div class="fun" style="font-size:22px">差 ${TH-s} 分达标</div><p class="sub">单局达到 ${TH} 分就送一份小吃。小技巧：大小刚好的桌子分数最高，菜一出来就马上送，连续送对还有连击奖励。</p>`;
     if(r.snack_code){try{const q=qrcode(0,'M');q.addData(r.snack_code);q.make();$('#snackQr').innerHTML=q.createSvgTag({cellSize:4,margin:1})}catch(e){}}
@@ -839,7 +839,7 @@ function showVoucher(){
   $('#vFor').textContent=snack?`出餐挑战达标奖 · ${fmt(dNow)}`:`出餐挑战 第 ${wk} 周 · 第 ${rank} 名得主`;
   $('#vCode').textContent=code;$('#vName').textContent=snack?'Jackson（012-***-6789）':['Ah Boy（012-***-5678）','小美（016-***-2231）','KK（017-***-9012）'][rank-1];
   $('#vExp').textContent=snack?'今天':fmt(exp);
-  $('#vTerms').innerHTML=(snack?['只限今天在店内兑换','当天账单满 RM30 才可兑换','每张单限兑换一份','不能兑换现金，不能转让']:['有效期 30 天，从下次来店开始使用','只限堂食，每张单限用一张','不能兑换现金，不找零','不能与其他优惠同时使用','西门町保留最终解释权']).map(t=>`<li>${t}</li>`).join('');
+  $('#vTerms').innerHTML=(snack?['只限这一餐即场兑换，玩完 3 小时内有效','这一餐账单满 RM30 才可兑换','每张单限兑换一份','不能兑换现金，不能转让']:['有效期 30 天，从下次来店开始使用','只限堂食，每张单限用一张','不能兑换现金，不找零','不能与其他优惠同时使用','西门町保留最终解释权']).map(t=>`<li>${t}</li>`).join('');
   try{$('#vQr').innerHTML='';if(window.qrcode){const q=qrcode(0,'M');q.addData(code);q.make();$('#vQr').innerHTML=q.createSvgTag({cellSize:4,margin:0})}}catch(e){}
   let used=null;try{used=JSON.parse(localStorage.getItem('xmd_v_'+code)||'null')}catch(e){}
   setUsed(code,used);show('voucher');window.scrollTo(0,0);
@@ -867,7 +867,7 @@ async function realVoucher(code){
   {const md=$('#vMedal');md.textContent=snack?'':String(v.rank);md.className='medal'+(v.rank>1?' r'+v.rank:'')}
   $('#vFor').textContent=snack?`出餐挑战达标奖 · ${fmt(new Date(v.issued_at))}`:`出餐挑战 第 ${+v.week_no} 周 · 第 ${v.rank} 名得主`;
   $('#vName').textContent=`${v.n}（${v.p}）`;$('#vExp').textContent=fmt(lastDay(v.expires_at));
-  $('#vTerms').innerHTML=(snack?['只限发券当天在店内兑换','当天账单满 RM30 才可兑换','每张单限兑换一份','不能兑换现金，不能转让']:[`有效期至 ${fmt(lastDay(v.expires_at))}`,'只限堂食，每张单限用一张','需出示得奖当周在本店消费满 RM30 的单据','一张账单只算一个成绩为准','不能兑换现金，不找零','不能与其他优惠同时使用']).map(t=>`<li>${esc(t)}</li>`).join('');
+  $('#vTerms').innerHTML=(snack?['只限这一餐即场兑换，玩完 3 小时内有效','这一餐账单满 RM30 才可兑换','每张单限兑换一份','不能兑换现金，不能转让']:[`有效期至 ${fmt(lastDay(v.expires_at))}`,'只限堂食，每张单限用一张','需出示得奖当周在本店消费满 RM30 的单据','一张账单只算一个成绩为准','不能兑换现金，不找零','不能与其他优惠同时使用']).map(t=>`<li>${esc(t)}</li>`).join('');
   try{$('#vQr').innerHTML='';if(window.qrcode){const q=qrcode(0,'M');q.addData(v.code);q.make();$('#vQr').innerHTML=q.createSvgTag({cellSize:4,margin:0})}}catch(e){}
   setReal(v)}
 function setReal(v){const used=!!v.redeemed_at;$('#vc').classList.toggle('used',used);$('#vStamp').hidden=!used;
@@ -928,7 +928,7 @@ async function staffLookup(code){const box=$('#sRes');box.hidden=false;box.inner
     <tr><td>分数</td><td>${v.score??'-'}</td></tr>
     <tr><td><b>玩游戏时间</b></td><td><b>${v.played_at?esc(fullTime(v.played_at)):'-'}</b></td></tr>
     <tr><td>有效期至</td><td>${esc(fmt(lastDay(v.expires_at)))}</td></tr></table>
-    ${st==='ok'?`<div class="scheck"><b>兑换前请核对：</b><br>① 客人的单据${snack?'是今天、满 RM30':'日期时间跟上面「玩游戏时间」对得上（同一天、同一段时间），满 RM30'}<br>② 一张单只能领一次奖</div>
+    ${st==='ok'?`<div class="scheck"><b>兑换前请核对：</b><br>① 客人的单据${snack?'是这一桌现在这张单、满 RM30':'日期时间跟上面「玩游戏时间」对得上（同一天、同一段时间），满 RM30'}<br>② 一张单只能领一次奖</div>
     <label for="sBill">这张账单的单号（必填）</label><input type="text" id="sBill" maxlength="20" autocomplete="off"><p class="err" id="sBErr"></p>
     <button class="btn" type="button" id="sRedeem">确认兑换</button>`:''}
     <button class="btn alt" type="button" id="sNext">扫下一张</button>`;
