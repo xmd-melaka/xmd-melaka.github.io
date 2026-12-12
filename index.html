@@ -264,6 +264,13 @@ body:not(.testing) .test{display:none!important}
 .alist{list-style:none;padding:0;margin:10px 0 0}.alist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:15px}
 .alist small{display:block;color:#8a6d5b;font-size:13px}.btn.wa{width:auto;flex:none;margin:0;padding:10px 14px;font-size:15px;background:#25D366;text-decoration:none;color:#fff}
 @media(max-width:420px){.astats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scanbox{position:relative;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:1/1}.scanbox video{width:100%;height:100%;object-fit:cover;display:block}
+.scanframe{position:absolute;inset:18%;border:3px solid #FDD23D;border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.srow{display:flex;gap:8px}.srow input{flex:1;text-transform:uppercase}.btn.sgo{width:auto;margin:0;padding:0 18px}
+.sres{border-radius:14px;padding:14px;text-align:center;margin-bottom:10px}.sres.ok{background:#e7f6ea}.sres.used,.sres.exp{background:#fde8e6}
+.sbig{font-size:28px;font-weight:800}.sstate{margin-top:4px;font-weight:700}
+.stab{width:100%;border-collapse:collapse;font-size:15px}.stab td{padding:7px 4px;border-bottom:1px solid rgba(0,0,0,.08)}.stab td:last-child{text-align:right}
+.scheck{background:#fff6da;border-radius:12px;padding:10px 12px;margin:12px 0 4px;font-size:15px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -423,6 +430,21 @@ body:not(.testing) .test{display:none!important}
   <p class="note">这是样本券。真正的券会用 WhatsApp 发给得奖者，每张券有自己的号码，用过一次就不能再用。</p></div>
 </section>
 
+<section id="staff" hidden>
+  <div class="card"><div class="fun" style="font-size:24px">员工扫券</div><p class="sub" style="margin:4px 0 0">扫客人的小吃券、现金券 QR 码，核对后兑换。</p></div>
+  <form class="card" id="sF"><label for="sPin">员工 PIN</label><input type="password" id="sPin" inputmode="numeric" maxlength="6" autocomplete="off"><p class="err" id="sErr"></p><button class="btn">登入</button></form>
+  <div id="sBody" hidden>
+    <div class="card" id="sCamCard"><div class="scanbox"><video id="sVid" playsinline muted></video><div class="scanframe"></div></div>
+      <p class="note" id="sCamMsg" style="text-align:center">把客人的券 QR 码对准框框</p>
+      <button class="btn alt" type="button" id="sCamBtn">打开相机</button>
+      <label for="sCode" style="margin-top:10px">扫不到？手动输入券号</label>
+      <div class="srow"><input type="text" id="sCode" placeholder="例如 XMD-SN-1212-ABCD" autocomplete="off"><button class="btn sgo" type="button" id="sCodeBtn">查</button></div>
+    </div>
+    <div class="card" id="sRes" hidden></div>
+    <button class="btn alt" type="button" id="sOut">登出</button>
+  </div>
+</section>
+
 <section id="admin" hidden>
   <a class="vback" href="#">‹ 返回游戏</a>
   <form class="card" id="aF"><div class="fun" style="font-size:24px">店长后台</div><p class="sub" style="margin:4px 0 0">看排行榜、发现金券、拿客户名单。</p>
@@ -555,7 +577,7 @@ function makeLevel(mode){const r=rng(hash((mode==='prac'?'prac':'xmd')+dayKey));
 setRec();
 /* game */
 let G=null,uid=0;
-const show=id=>['start','game','end','voucher','admin'].forEach(s=>$('#'+s).hidden=s!==id);
+const show=id=>['start','game','end','voucher','admin','staff'].forEach(s=>$('#'+s).hidden=s!==id);
 const cellEl=i=>$('#floor').children[i];
 /* sound */
 let AC=null,muted=false;try{muted=localStorage.getItem('xmd_mute')==='1'}catch(e){}
@@ -771,9 +793,10 @@ function end(){
 let lastSub=null;
 async function submitScore(s){const g=G,args={p_play_id:PLAY_ID,p_score:s,p_served:g.served,p_lost:g.lost};lastSub=args;
   try{const r=await rpc('game_finish',args);
-    if(r.snack_code)$('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="code">${esc(r.snack_code)}</div><div class="note" style="margin:0">${dayKey} · 只限今天在店内兑换 · 账单满 RM30 · 每张单一份</div><div id="redeemBox"><button class="btn" id="redeem">请服务员确认兑换</button></div></div><p class="note">截图保存这张券，或者稍后打开 <a href="${GAME_URL}#v-${esc(r.snack_code)}">券的链接</a>。</p>`;
+    if(r.snack_code)$('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="vc-qr" id="snackQr" style="margin:8px auto;width:150px"></div><div class="code">${esc(r.snack_code)}</div><div class="note" style="margin:0">${dayKey} · 只限今天在店内兑换 · 账单满 RM30 · 每张单一份</div><div id="redeemBox"><button class="btn" id="redeem">请服务员确认兑换</button></div></div><p class="note">截图保存这张券，或者稍后打开 <a href="${GAME_URL}#v-${esc(r.snack_code)}">券的链接</a>。</p>`;
     else if(s>=TH)$('#reward').innerHTML='<div class="fun" style="font-size:22px">达标了，好厉害！</div><p class="sub">今天的小吃名额已经送完了，你的分数照样进排行榜，明天早点来挑战！</p>';
     else $('#reward').innerHTML=`<div class="fun" style="font-size:22px">差 ${TH-s} 分达标</div><p class="sub">单局达到 ${TH} 分就送一份小吃。小技巧：大小刚好的桌子分数最高，菜一出来就马上送，连续送对还有连击奖励。</p>`;
+    if(r.snack_code){try{const q=qrcode(0,'M');q.addData(r.snack_code);q.make();$('#snackQr').innerHTML=q.createSvgTag({cellSize:4,margin:1})}catch(e){}}
     if(r.snack_code)$('#redeem').addEventListener('click',()=>redeemModal(r.snack_code,v=>{$('#redeemBox').innerHTML=`<p class="used">已兑换 ✓ ${hm(v.redeemed_at)}</p>`}));
     const d=r.board;$('#lb').innerHTML=lbRows(d.top.slice(0,5),d.me);
   }catch(e){
@@ -870,7 +893,53 @@ async function loadAdmin(){$('#aErr').textContent='';
   $('#aRef').onclick=loadAdmin;$('#aOut').onclick=()=>{APIN='';try{sessionStorage.removeItem('xmd_apin')}catch(e){}$('#aBody').hidden=true;$('#aF').hidden=false;$('#aPin').value=''};
   $('#aCopy').onclick=async()=>{const t='昵称\t电话\t同意时间\n'+d.optins.map(o=>`${o.n}\t+6${o.phone}\t${hm(o.at)}`).join('\n');try{await navigator.clipboard.writeText(t);$('#aCopyMsg').textContent='已复制，可以直接贴到 Excel 或 Google Sheets。'}catch(e){$('#aCopyMsg').textContent='复制不了，请长按下面的名单复制。'}};
 }
-function route(){if(location.hash==='#admin'){show('admin');window.scrollTo(0,0);if(APIN&&$('#aBody').hidden)loadAdmin();return}if(location.hash.startsWith('#v-')){realVoucher(decodeURIComponent(location.hash.slice(3)));return}if(location.hash==='#rank'){$('#voucher').hidden=true;show('start');tab('rank');window.scrollTo(0,0);return}if(location.hash.startsWith('#voucher'))showVoucher();else if(!$('#voucher').hidden||!$('#admin').hidden){show('start');tab('play')}}
+/* staff scan */
+let SPIN='';try{SPIN=sessionStorage.getItem('xmd_spin')||''}catch(e){}
+let camStream=null,camLoop=0,jsqrP=null,lastScan='';
+function loadJsQR(){if(window.jsQR)return Promise.resolve();if(!jsqrP)jsqrP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});return jsqrP}
+$('#sF').addEventListener('submit',async e=>{e.preventDefault();$('#sErr').textContent='';
+  try{const ok=await rpc('game_staff_login',{p_pin:$('#sPin').value});if(!ok){$('#sErr').textContent='PIN 不对';return}
+    SPIN=$('#sPin').value;try{sessionStorage.setItem('xmd_spin',SPIN)}catch(e){};staffIn()}
+  catch(err){$('#sErr').textContent=err.code==='locked'?'PIN 错太多次，请 10 分钟后再试':NETMSG}});
+function staffIn(){$('#sF').hidden=true;$('#sBody').hidden=false}
+$('#sOut').onclick=()=>{SPIN='';try{sessionStorage.removeItem('xmd_spin')}catch(e){}stopCam();$('#sBody').hidden=true;$('#sF').hidden=false;$('#sPin').value='';$('#sRes').hidden=true};
+function stopCam(){cancelAnimationFrame(camLoop);if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null}const b=$('#sCamBtn');if(b)b.textContent='打开相机'}
+$('#sCamBtn').onclick=async()=>{if(camStream){stopCam();return}
+  $('#sCamMsg').textContent='相机开启中…';
+  try{await loadJsQR();camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    const v=$('#sVid');v.srcObject=camStream;await v.play();$('#sCamBtn').textContent='关闭相机';$('#sCamMsg').textContent='把客人的券 QR 码对准框框';
+    const c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
+    const tick=()=>{if(!camStream)return;if(v.readyState>=2){const w=480,h=Math.round(480*v.videoHeight/v.videoWidth)||360;c.width=w;c.height=h;x.drawImage(v,0,0,w,h);
+      const r=window.jsQR(x.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});
+      if(r&&r.data){const code=pickCode(r.data);if(code&&code!==lastScan){lastScan=code;setTimeout(()=>lastScan='',4000);try{navigator.vibrate&&navigator.vibrate(80)}catch(e){};staffLookup(code)}}}
+      camLoop=requestAnimationFrame(tick)};tick()}
+  catch(e){stopCam();$('#sCamMsg').textContent='开不到相机。请允许相机权限，或者用下面手动输入券号。'}};
+function pickCode(t){t=String(t).trim();const m=t.match(/#v-([A-Za-z0-9-]+)/);if(m)t=m[1];t=t.toUpperCase();return /^XMD-[A-Z0-9-]{4,30}$/.test(t)?t:null}
+$('#sCodeBtn').onclick=()=>{const c=pickCode($('#sCode').value);if(!c){$('#sRes').hidden=false;$('#sRes').innerHTML='<p class="err">券号格式不对，应该是 XMD- 开头</p>';return}staffLookup(c)};
+const fullTime=t=>{const d=new Date(t);return `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+async function staffLookup(code){const box=$('#sRes');box.hidden=false;box.innerHTML='<p class="sub">查询中…</p>';box.scrollIntoView({behavior:'smooth',block:'start'});
+  let v;try{v=await rpc('game_voucher',{p_code:code})}catch(e){box.innerHTML=`<p class="err">${NETMSG}</p>`;return}
+  if(!v){box.innerHTML=`<p class="err">找不到这张券（${esc(code)}）</p>`;return}
+  const snack=v.kind==='snack',st=v.redeemed_at?'used':v.expired?'exp':'ok';
+  box.innerHTML=`<div class="sres ${st}"><div class="sbig">${snack?'小吃一份':'RM'+v.amount+' 现金券'}</div>
+    <div class="sstate">${st==='used'?'❌ 已经用过了 · '+esc(hm(v.redeemed_at))+(v.bill?' · 单号 '+esc(v.bill):''):st==='exp'?'❌ 已过期':'✅ 可以使用'}</div></div>
+    <table class="stab"><tr><td>券号</td><td>${esc(v.code)}</td></tr><tr><td>持券人</td><td>${esc(v.n)}（${esc(v.p)}）</td></tr>
+    <tr><td>奖项</td><td>${snack?'达标小吃券':'第 '+(+v.week_no)+' 周 · 第 '+v.rank+' 名'}</td></tr>
+    <tr><td>分数</td><td>${v.score??'-'}</td></tr>
+    <tr><td><b>玩游戏时间</b></td><td><b>${v.played_at?esc(fullTime(v.played_at)):'-'}</b></td></tr>
+    <tr><td>有效期至</td><td>${esc(fmt(lastDay(v.expires_at)))}</td></tr></table>
+    ${st==='ok'?`<div class="scheck"><b>兑换前请核对：</b><br>① 客人的单据${snack?'是今天、满 RM30':'日期时间跟上面「玩游戏时间」对得上（同一天、同一段时间），满 RM30'}<br>② 一张单只能领一次奖</div>
+    <label for="sBill">这张账单的单号（必填）</label><input type="text" id="sBill" maxlength="20" autocomplete="off"><p class="err" id="sBErr"></p>
+    <button class="btn" type="button" id="sRedeem">确认兑换</button>`:''}
+    <button class="btn alt" type="button" id="sNext">扫下一张</button>`;
+  $('#sNext').onclick=()=>{box.hidden=true;$('#sCode').value='';window.scrollTo({top:0,behavior:'smooth'})};
+  if(st==='ok')$('#sRedeem').onclick=async()=>{const b=$('#sBill').value.trim();if(!b){$('#sBErr').textContent='请输入单号';return}
+    $('#sRedeem').disabled=true;
+    try{const r=await rpc('game_redeem',{p_code:v.code,p_pin:SPIN,p_bill:b});
+      if(r.error){$('#sRedeem').disabled=false;$('#sBErr').textContent={bad_pin:'PIN 已失效，请重新登入',need_bill:'请输入单号',bill_used:'这张单已经领过奖了（'+(r.other||'')+'）',already_redeemed:'这张券已经用过了',expired:'这张券已过期'}[r.error]||r.error;if(r.error==='bad_pin')$('#sOut').click();return}
+      audio();sfx('cash');staffLookup(v.code)}
+    catch(e){$('#sRedeem').disabled=false;$('#sBErr').textContent=e.code==='locked'?'PIN 错太多次，请 10 分钟后再试':NETMSG}}}
+function route(){if(location.hash!=='#staff')stopCam();if(location.hash==='#staff'){show('staff');window.scrollTo(0,0);if(SPIN)staffIn();return}if(location.hash==='#admin'){show('admin');window.scrollTo(0,0);if(APIN&&$('#aBody').hidden)loadAdmin();return}if(location.hash.startsWith('#v-')){realVoucher(decodeURIComponent(location.hash.slice(3)));return}if(location.hash==='#rank'){$('#voucher').hidden=true;show('start');tab('rank');window.scrollTo(0,0);return}if(location.hash.startsWith('#voucher'))showVoucher();else if(!$('#voucher').hidden||!$('#admin').hidden||!$('#staff').hidden){show('start');tab('play')}}
 window.addEventListener('hashchange',route);window.addEventListener('load',route);
 $('#goOff').addEventListener('click',()=>player&&start('off'));
 $('#home').addEventListener('click',()=>{show('start');tab('play');window.scrollTo(0,0)});
