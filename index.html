@@ -271,6 +271,10 @@ body:not(.testing) .test{display:none!important}
 .sbig{font-size:28px;font-weight:800}.sstate{margin-top:4px;font-weight:700}
 .stab{width:100%;border-collapse:collapse;font-size:15px}.stab td{padding:7px 4px;border-bottom:1px solid rgba(0,0,0,.08)}.stab td:last-child{text-align:right}
 .scheck{background:#fff6da;border-radius:12px;padding:10px 12px;margin:12px 0 4px;font-size:15px;line-height:1.6}
+.myv{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff6da;border:0;border-radius:12px;padding:12px;margin-top:8px;color:inherit;text-decoration:none;font:inherit}.myv b{font-size:17px;white-space:nowrap}.myv span{flex:1;font-size:13px;opacity:.8}.myv i{font-style:normal;font-weight:700;color:var(--red)}.myv.dim{opacity:.5}
+.xmasbar{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:12px;background:linear-gradient(90deg,#0f6b3a,#c8102e);color:#fff;text-decoration:none;font-size:15px}.xmasbar small{opacity:.85}
+.xmascard{background:linear-gradient(180deg,#eaf6ee,#fff)}.lbx{list-style:none;padding:0;margin:0}.lbx li{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06)}.lbx li.me{background:#fff6da}.lbx .rk{width:26px;text-align:center;font-weight:800}.lbx li>span:nth-child(2){flex:1}.lbx small{display:block;opacity:.6;font-size:12px}
+.stime{font-size:17px;margin-top:6px}.sres.wait{background:#fff3d6}.rep{white-space:pre-wrap;font:14px/1.6 inherit;background:#f6f6f6;border-radius:10px;padding:10px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -287,6 +291,7 @@ body:not(.testing) .test{display:none!important}
   </div>
   <div class="tabs" role="tablist"><button class="on" data-tab="play">开始玩</button><button data-tab="rank">本周排名</button></div>
   <div id="pagePlay">
+  <div class="card" id="myV" hidden><div class="fun" style="font-size:22px">我的券</div><div id="myVList"></div><p class="note" style="margin:6px 0 0">来店时打开券，给服务员扫 QR 码。</p></div>
   <div class="card">
     <div class="fun" style="font-size:22px">怎么玩？4 步就会</div>
     <ol class="steps" id="steps"></ol>
@@ -298,13 +303,14 @@ body:not(.testing) .test{display:none!important}
       <a class="mv" href="#voucher"><span class="mv-top"><img src="img/emblem.png" alt="">第 1 名</span><b>RM88</b><span class="mv-bot">现金券 · 点我看</span></a><a class="mv" href="#voucher-48"><span class="mv-top"><img src="img/emblem.png" alt="">第 2 名</span><b>RM48</b><span class="mv-bot">现金券 · 点我看</span></a><a class="mv" href="#voucher-28"><span class="mv-top"><img src="img/emblem.png" alt="">第 3 名</span><b>RM28</b><span class="mv-bot">现金券 · 点我看</span></a>
     </div>
     <div class="rec" id="recStart" style="margin-top:10px"></div>
+    <a class="xmasbar" href="#rank" id="xmasStart">🎄 <span><b>圣诞大奖</b> · 12 月最高分送 <b>RM200 圣诞礼篮</b><br><small>点我看目前谁领先</small></span></a>
   </div>
   <div class="card">
     <div class="fun" style="font-size:22px">奖品怎么拿？</div>
-    <div class="howp"><b>小吃</b><span>一局拿到 <b class="thv"></b> 分，画面会出现<b>小吃券</b>。拿手机给服务员看，当场送一份。（只限这一餐即场兑换，账单满 RM30，每张单一份）</span></div>
+    <div class="howp"><b>小吃</b><span>一局拿到 <b class="thv"></b> 分，就送你一张<b>小吃券</b>（会自动存进「我的券」）。<b>下次来店</b>给服务员扫，送 <b>芋圆冰</b> 或 <b>盐酥鸡</b>（二选一）。第二天起 14 天内有效，当次堂食满 RM30，每张单一份。</span></div>
     <div class="howp"><b>现金券</b><span>每个星期一中午公布上周前三名，我们会用 <b>WhatsApp</b> 把<b>现金券链接</b>发给你。30 天内来店结账时打开给服务员看，并出示得奖当周<b>消费满 RM30</b> 的单据。</span></div>
     <a class="snackprev" href="#voucher-snack"><img src="img/emblem.png" alt=""><span><b>达标小吃券</b> 长这样，点我看样本</span></a>
-    <p class="note" style="margin-top:10px">最后 20 秒是<b>午餐高峰</b>，所有分数 ×2！单局达到 <b id="thTxt"></b> 分，当场送一份小吃（只限当天在店内兑换，每张单一份）。</p>
+    <p class="note" style="margin-top:10px">最后 20 秒是<b>午餐高峰</b>，所有分数 ×2！单局达到 <b id="thTxt"></b> 分，送一张小吃券，下次来店用（14 天内有效）。</p>
   </div>
   <form class="card" id="form" novalidate>
     <div class="fun" style="font-size:22px">开始前登记</div>
@@ -331,7 +337,7 @@ body:not(.testing) .test{display:none!important}
         <li>参加资格：堂食单张账单消费满 RM30。</li><li><b>一张账单只算一个成绩为准</b>：同一张单多人玩，只能用其中一个成绩领奖；领奖时员工会登记单号，同一张单不能领两次。</li>
         <li>每个电话号码每天（马来西亚时间）有一局练习（不计分）和一局正式挑战；排行榜和小吃只算正式局，每周取个人最高分排名。</li>
         <li>每周一至周日计算，星期一中午公布得奖者，并以 WhatsApp 通知。</li>
-        <li>现金券以 WhatsApp 发送专属链接；使用时须出示比赛当周在本店消费满 RM30 的单据。</li><li>小吃券每天名额有限，送完即止。</li>
+        <li>现金券以 WhatsApp 发送专属链接；使用时须出示比赛当周在本店消费满 RM30 的单据。</li><li>小吃券每天名额有限，送完即止；从第二天起 14 天内有效，下次来店堂食满 RM30 可兑换芋圆冰或盐酥鸡一份。</li><li>圣诞大奖：12 月 1 日至 31 日，正式挑战个人最高分第一名，获得 RM200 圣诞礼篮，1 月初以 WhatsApp 通知。同分以先达到者为准。</li>
         <li>现金券有效期 30 天，从下次来店开始使用；只限堂食，每张单限用一张，不能兑换现金，不能与其他优惠同时使用。</li>
         <li>得奖通知只用于本活动。只有勾选「愿意收到优惠消息」的玩家，才会收到西门町的优惠讯息，随时回复 STOP 即可取消。</li>
         <li>如发现作弊，西门町有权取消成绩及奖项。</li>
@@ -348,6 +354,7 @@ body:not(.testing) .test{display:none!important}
         <a class="mv" href="#voucher"><span class="mv-top"><img src="img/emblem.png" alt="">第 1 名</span><b>RM88</b><span class="mv-bot">现金券 · 点我看</span></a><a class="mv" href="#voucher-48"><span class="mv-top"><img src="img/emblem.png" alt="">第 2 名</span><b>RM48</b><span class="mv-bot">现金券 · 点我看</span></a><a class="mv" href="#voucher-28"><span class="mv-top"><img src="img/emblem.png" alt="">第 3 名</span><b>RM28</b><span class="mv-bot">现金券 · 点我看</span></a>
       </div>
     </div>
+    <div class="card xmascard" id="xmasCard" hidden><div class="fun" style="font-size:24px">🎄 圣诞大奖</div><p class="sub" id="xmasTxt" style="margin:4px 0 8px"></p><ol class="lbx" id="xmasList"></ol><p class="note" id="xmasMe"></p></div>
     <div class="card lb"><ol id="rankList"></ol><p class="note"><span id="rankCount"></span> 每个人只算本周最高的一次正式挑战。</p></div>
     <div class="card"><div class="fun" style="font-size:22px">上周得奖者</div><ol class="mini" id="lastWeek"></ol></div>
     <button class="btn" id="goPlay">我也要挑战</button>
@@ -437,7 +444,9 @@ body:not(.testing) .test{display:none!important}
     <div class="card" id="sCamCard"><div class="scanbox"><video id="sVid" playsinline muted></video><div class="scanframe"></div></div>
       <p class="note" id="sCamMsg" style="text-align:center">把客人的券 QR 码对准框框</p>
       <button class="btn alt" type="button" id="sCamBtn">打开相机</button>
-      <label for="sCode" style="margin-top:10px">扫不到？手动输入券号</label>
+      <label for="sPh" style="margin-top:10px">客人找不到券？输入他的电话</label>
+      <div class="srow"><input type="tel" id="sPh" inputmode="numeric" placeholder="例如 0123456789" autocomplete="off"><button class="btn sgo" type="button" id="sPhBtn">找</button></div>
+      <label for="sCode" style="margin-top:10px">或者手动输入券号</label>
       <div class="srow"><input type="text" id="sCode" placeholder="例如 XMD-SN-1212-ABCD" autocomplete="off"><button class="btn sgo" type="button" id="sCodeBtn">查</button></div>
     </div>
     <div class="card" id="sRes" hidden></div>
@@ -466,6 +475,15 @@ async function rpc(fn,args){let r;try{r=await fetch(SB+fn,{method:'POST',headers
   const j=await r.json().catch(()=>null);if(!r.ok){const x=new Error((j&&j.message)||('HTTP '+r.status));x.code=(j&&j.message)||'http';throw x}return j}
 const NETMSG='网络不稳定，请检查手机网络再试一次。';
 function remember(n,p){try{localStorage.setItem('xmd_me',JSON.stringify({n,p}))}catch(e){}}
+function myCodes(){try{return JSON.parse(localStorage.getItem('xmd_vs')||'[]')}catch(e){return[]}}
+function saveV(c){try{const a=myCodes().filter(x=>x!==c);a.unshift(c);localStorage.setItem('xmd_vs',JSON.stringify(a.slice(0,20)))}catch(e){}}
+async function loadMyV(){const box=$('#myV');const cs=myCodes();if(!cs.length){box.hidden=true;return}
+  let list;try{list=await rpc('game_vouchers_many',{p_codes:cs})}catch(e){return}
+  const live=list.filter(v=>!v.redeemed_at&&!v.expired),old=list.filter(v=>v.redeemed_at||v.expired).slice(0,3);
+  if(!live.length&&!old.length){box.hidden=true;return}box.hidden=false;
+  const row=v=>{const sn=v.kind==='snack',stt=v.redeemed_at?'已使用':v.expired?'已过期':v.not_yet?'明天起可以用':'可以使用';
+    return `<a class="myv${v.redeemed_at||v.expired?' dim':''}" href="#v-${esc(v.code)}"><b>${sn?'小吃券':'RM'+v.amount+' 现金券'}</b><span>${stt}${!v.redeemed_at&&!v.expired?' · 到 '+esc(fmt(lastDay(v.expires_at))):''}</span><i>打开 ›</i></a>`};
+  $('#myVList').innerHTML=live.map(row).join('')+old.map(row).join('')}
 function recall(){try{return JSON.parse(localStorage.getItem('xmd_me')||'null')}catch(e){return null}}
 const TH=850, QP=11, qp=g=>g.size>=7?18:g.size>=5?14:QP, WP=9, FP=24, GAME=90;
 const DISH={lrf:{n:'卤肉饭',c:3},zb:{n:'抓饼',c:3.5},ysj:{n:'盐酥鸡',c:4},sbj:{n:'三杯鸡',c:5},wh:{n:'卤五花肉',c:4.5},mx:{n:'蚵仔面线',c:3.5},xhb:{n:'巧克力雪花冰',c:3},
@@ -507,7 +525,7 @@ const d0=new Date();const dayKey=`${d0.getFullYear()}-${String(d0.getMonth()+1).
 $('#levelTxt').textContent=`今日关卡：${d0.getMonth()+1}月${d0.getDate()}日（今天每个人玩到的客人顺序都一样）`;
 
 let player=null;
-function tab(name){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));$('#pagePlay').hidden=name!=='play';$('#pageRank').hidden=name!=='rank';if(name==='rank')renderRank()}
+function tab(name){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));$('#pagePlay').hidden=name!=='play';$('#pageRank').hidden=name!=='rank';if(name==='rank')renderRank();else loadMyV()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)tab(b.dataset.tab)});
 const dNow=new Date(),mon=new Date(dNow.getFullYear(),dNow.getMonth(),dNow.getDate()-((dNow.getDay()+6)%7)),sun=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6),ann=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+7,12);
 const weekKey=`${mon.getFullYear()}-${mon.getMonth()+1}-${mon.getDate()}`;
@@ -526,9 +544,13 @@ async function renderRank(){
   try{const d=await rpc('game_leaderboard',{p_phone:mine?mine.p:null});
     $('#rankList').innerHTML=lbRows(d.top,d.me)+(!d.me?'<li><span class="rk">?</span><span>你还没有正式挑战<small>玩一局正式挑战，分数就会出现在这里</small></span><b></b></li>':'');
     $('#rankCount').textContent=d.players?`本周已有 ${d.players} 人挑战`:'';
+    const x=d.xmas;if(x&&x.live){$('#xmasCard').hidden=false;const ed=new Date(x.end+'T12:00:00');$('#xmasTxt').innerHTML=`12 月 1 日至 ${ed.getMonth()+1} 月 ${ed.getDate()} 日最高分第一名，送 <b>${esc(x.prize)}</b>！已有 ${x.players} 人参加。`;
+      $('#xmasList').innerHTML=x.top.length?x.top.map(r=>`<li class="${r.me?'me':''}"><span class="rk">${r.rk}</span><span>${esc(r.n)}${r.me?'（你）':''}<small>${esc(r.p)}</small></span><b>${r.s}${r.rk===1?' <small>🎁</small>':''}</b></li>`).join(''):'<li><span class="rk">-</span><span>还没有人，第一个就是你！</span><b></b></li>';
+      $('#xmasMe').textContent=x.me?`你目前第 ${x.me.rk} 名，最高 ${x.me.s} 分`+(x.top[0]&&x.me.rk>1?`，离第一名还差 ${x.top[0].s-x.me.s} 分`:''):''}
     $('#lastWeek').innerHTML=d.last_week.length?d.last_week.map(r=>`<li><span>第 ${r.rk} 名 · ${esc(r.n)}</span><b>RM${r.amt}</b></li>`).join(''):'<li><span>第一周，还没有得奖者</span><b></b></li>';
   }catch(e){$('#rankList').innerHTML=`<li><span class="rk">!</span><span>${NETMSG}<small><a href="#rank" onclick="location.reload()">重新载入</a></small></span><b></b></li>`}
 }
+loadMyV();
 $('#goPlay').addEventListener('click',()=>{tab('play');window.scrollTo(0,0)});
 let REC;function setRec(mode='off'){DK=pickMenu(mode);REC=DK[hash('rec'+(mode==='prac'?'p':'')+dayKey)%DK.length];const h=`${icon(REC)}<span>今日推荐：<b>${DISH[REC].n}</b><br>游戏里送这道菜，分数 ×2</span>`;$('#recBar').innerHTML=h;if(mode!=='prac')$('#recStart').innerHTML=h}
 const TEST=location.hash==='#test';document.body.classList.toggle('testing',TEST);
@@ -782,8 +804,7 @@ function end(){
     submitScore(s);
   }else if(s>=TH){
     const code='TEST-ONLY';
-    $('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="code">${code}</div><div class="note" style="margin:0">这一餐即场兑换（3 小时内有效） · 账单满 RM30 · 每张单限一份</div><div id="redeemBox"><button class="btn" id="redeem">请服务员确认兑换</button></div></div><p class="note">试玩版员工 PIN：1234</p>`;
-    $('#redeem').addEventListener('click',pinModal);
+    $('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="code">${code}</div><div class="note" style="margin:0">下次来店用 · 第二天起 14 天内有效 · 芋圆冰 / 盐酥鸡 二选一</div></div><p class="note">测试模式的券不会存。</p>`;
   }else{
     $('#reward').innerHTML=`<div class="fun" style="font-size:22px">差 ${TH-s} 分达标</div><p class="sub">单局达到 ${TH} 分就送一份小吃。小技巧：大小刚好的桌子分数最高，菜一出来就马上送，连续送对还有连击奖励。</p>`;
   }
@@ -793,11 +814,11 @@ function end(){
 let lastSub=null;
 async function submitScore(s){const g=G,args={p_play_id:PLAY_ID,p_score:s,p_served:g.served,p_lost:g.lost};lastSub=args;
   try{const r=await rpc('game_finish',args);
-    if(r.snack_code)$('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="vc-qr" id="snackQr" style="margin:8px auto;width:150px"></div><div class="code">${esc(r.snack_code)}</div><div class="note" style="margin:0">这一餐即场兑换（3 小时内有效） · 账单满 RM30 · 每张单一份</div><div id="redeemBox"><button class="btn" id="redeem">请服务员确认兑换</button></div></div><p class="note">截图保存这张券，或者稍后打开 <a href="${GAME_URL}#v-${esc(r.snack_code)}">券的链接</a>。</p>`;
+    if(r.snack_code)$('#reward').innerHTML=`<div class="coupon"><div class="fun" style="font-size:26px;color:var(--red)">达标！送你一份小吃</div><div class="vc-qr" id="snackQr" style="margin:8px auto;width:150px"></div><div class="code">${esc(r.snack_code)}</div><div class="note" style="margin:0">下次来店用 · 第二天起 14 天内有效 · 芋圆冰 / 盐酥鸡 二选一</div><p class="sub" style="margin:8px 0 0">✅ 已自动存进「<b>我的券</b>」，关掉也不怕。<br>下次来店，打开游戏页面 → 我的券，给服务员扫。</p></div><p class="note">截图保存这张券，或者稍后打开 <a href="${GAME_URL}#v-${esc(r.snack_code)}">券的链接</a>。</p>`;
     else if(s>=TH)$('#reward').innerHTML='<div class="fun" style="font-size:22px">达标了，好厉害！</div><p class="sub">今天的小吃名额已经送完了，你的分数照样进排行榜，明天早点来挑战！</p>';
     else $('#reward').innerHTML=`<div class="fun" style="font-size:22px">差 ${TH-s} 分达标</div><p class="sub">单局达到 ${TH} 分就送一份小吃。小技巧：大小刚好的桌子分数最高，菜一出来就马上送，连续送对还有连击奖励。</p>`;
     if(r.snack_code){try{const q=qrcode(0,'M');q.addData(r.snack_code);q.make();$('#snackQr').innerHTML=q.createSvgTag({cellSize:4,margin:1})}catch(e){}}
-    if(r.snack_code)$('#redeem').addEventListener('click',()=>redeemModal(r.snack_code,v=>{$('#redeemBox').innerHTML=`<p class="used">已兑换 ✓ ${hm(v.redeemed_at)}</p>`}));
+    if(r.snack_code){saveV(r.snack_code);loadMyV()}
     const d=r.board;$('#lb').innerHTML=lbRows(d.top.slice(0,5),d.me);
   }catch(e){
     if(e.code==='network'){$('#reward').innerHTML=`<div class="fun" style="font-size:22px">成绩还没送出</div><p class="sub">${NETMSG}</p><button class="btn" id="retrySub">再送一次</button>`;$('#retrySub').onclick=()=>{$('#reward').innerHTML='<div class="fun" style="font-size:22px">成绩提交中…</div>';submitScore(s)}}
@@ -806,11 +827,11 @@ async function submitScore(s){const g=G,args={p_play_id:PLAY_ID,p_score:s,p_serv
 }
 const hm=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 function redeemModal(code,done){const m=$('#modal');m.hidden=false;
-  m.innerHTML=`<form class="card" id="rF"><div class="fun" style="font-size:22px">员工确认兑换</div><p class="sub" style="margin:4px 0 0">券号：<b>${esc(code)}</b></p><label for="rBill">这张账单的单号（必填）</label><input type="text" id="rBill" maxlength="20" autocomplete="off"><label for="rPin">员工 PIN</label><input type="password" id="rPin" inputmode="numeric" maxlength="6" autocomplete="off"><p class="err" id="rErr"></p><button class="btn" id="rGo">确认兑换</button><button class="btn alt" type="button" id="rX">取消</button></form>`;
+  m.innerHTML=`<form class="card" id="rF"><div class="fun" style="font-size:22px">员工确认兑换</div><p class="sub" style="margin:4px 0 0">券号：<b>${esc(code)}</b></p><label for="rBill">单号（最后 4 位就可以）</label><input type="text" id="rBill" inputmode="numeric" maxlength="20" autocomplete="off"><label for="rPin">员工 PIN</label><input type="password" id="rPin" inputmode="numeric" maxlength="6" autocomplete="off"><p class="err" id="rErr"></p><button class="btn" id="rGo">确认兑换</button><button class="btn alt" type="button" id="rX">取消</button></form>`;
   $('#rPin').focus();$('#rX').onclick=()=>m.hidden=true;
   $('#rF').onsubmit=async e=>{e.preventDefault();const go=$('#rGo');go.disabled=true;$('#rErr').textContent='';
     try{const r=await rpc('game_redeem',{p_code:code,p_pin:$('#rPin').value,p_bill:$('#rBill').value});
-      const msg={bad_pin:'PIN 不对，请再试一次',already_redeemed:'这张券已经用过了',expired:'这张券已经过期',no_voucher:'找不到这张券',need_bill:'请输入账单单号',bill_used:'这张单已经领过奖了（一张账单只算一个成绩）'}[r.error];
+      const msg={bad_pin:'PIN 不对，请再试一次',already_redeemed:'这张券已经用过了',expired:'这张券已经过期',no_voucher:'找不到这张券',need_bill:'请输入单号最后 4 位',next_visit:'小吃券要下次来店（明天起）才能用',bill_used:'这张单已经领过奖了（一张账单只算一个成绩）'}[r.error];
       if(r.error){$('#rErr').textContent=msg||r.error;go.disabled=false;if(r.error==='already_redeemed'&&r.v){m.hidden=true;done(r.v)}return}
       m.hidden=true;done(r.v);audio();sfx('cash')}
     catch(e){$('#rErr').textContent=e.code==='locked'?'PIN 错太多次，请 10 分钟后再试':NETMSG;go.disabled=false}}}
@@ -832,14 +853,14 @@ function showVoucher(){
   $('#vc').classList.remove('real');$('#vDemo').hidden=false;
   const h=location.hash,snack=h==='#voucher-snack',rank=h==='#voucher-48'?2:h==='#voucher-28'?3:1,amt=['RM88','RM48','RM28'][rank-1];
   const wk=isoWeek(mon),code=snack?`XMD-SN-${String(dNow.getMonth()+1).padStart(2,'0')}${String(dNow.getDate()).padStart(2,'0')}-K7QX`:`XMD-W${wk}-${rank}-${['7K3Q','M2PD','X9TF'][rank-1]}`;
-  const exp=snack?dNow:new Date(dNow.getFullYear(),dNow.getMonth(),dNow.getDate()+30);
+  const exp=snack?new Date(dNow.getFullYear(),dNow.getMonth(),dNow.getDate()+15):new Date(dNow.getFullYear(),dNow.getMonth(),dNow.getDate()+30);
   $('#vType').textContent=snack?'小吃券 · FREE SNACK':'现金券 · CASH VOUCHER';
   $('#vAmt').textContent=snack?'小吃一份':amt;
   {const md=$('#vMedal');md.textContent=snack?'':String(rank);md.className='medal'+(rank>1?' r'+rank:'')}
   $('#vFor').textContent=snack?`出餐挑战达标奖 · ${fmt(dNow)}`:`出餐挑战 第 ${wk} 周 · 第 ${rank} 名得主`;
   $('#vCode').textContent=code;$('#vName').textContent=snack?'Jackson（012-***-6789）':['Ah Boy（012-***-5678）','小美（016-***-2231）','KK（017-***-9012）'][rank-1];
-  $('#vExp').textContent=snack?'今天':fmt(exp);
-  $('#vTerms').innerHTML=(snack?['只限这一餐即场兑换，玩完 3 小时内有效','这一餐账单满 RM30 才可兑换','每张单限兑换一份','不能兑换现金，不能转让']:['有效期 30 天，从下次来店开始使用','只限堂食，每张单限用一张','不能兑换现金，不找零','不能与其他优惠同时使用','西门町保留最终解释权']).map(t=>`<li>${t}</li>`).join('');
+  $('#vExp').textContent=fmt(exp);
+  $('#vTerms').innerHTML=(snack?['下次来店才能用（第二天起）','14 天内有效','当次堂食满 RM30 才可兑换','芋圆冰或盐酥鸡，二选一','每张单限兑换一份','不能兑换现金，不能转让']:['有效期 30 天，从下次来店开始使用','只限堂食，每张单限用一张','不能兑换现金，不找零','不能与其他优惠同时使用','西门町保留最终解释权']).map(t=>`<li>${t}</li>`).join('');
   try{$('#vQr').innerHTML='';if(window.qrcode){const q=qrcode(0,'M');q.addData(code);q.make();$('#vQr').innerHTML=q.createSvgTag({cellSize:4,margin:0})}}catch(e){}
   let used=null;try{used=JSON.parse(localStorage.getItem('xmd_v_'+code)||'null')}catch(e){}
   setUsed(code,used);show('voucher');window.scrollTo(0,0);
@@ -867,12 +888,12 @@ async function realVoucher(code){
   {const md=$('#vMedal');md.textContent=snack?'':String(v.rank);md.className='medal'+(v.rank>1?' r'+v.rank:'')}
   $('#vFor').textContent=snack?`出餐挑战达标奖 · ${fmt(new Date(v.issued_at))}`:`出餐挑战 第 ${+v.week_no} 周 · 第 ${v.rank} 名得主`;
   $('#vName').textContent=`${v.n}（${v.p}）`;$('#vExp').textContent=fmt(lastDay(v.expires_at));
-  $('#vTerms').innerHTML=(snack?['只限这一餐即场兑换，玩完 3 小时内有效','这一餐账单满 RM30 才可兑换','每张单限兑换一份','不能兑换现金，不能转让']:[`有效期至 ${fmt(lastDay(v.expires_at))}`,'只限堂食，每张单限用一张','需出示得奖当周在本店消费满 RM30 的单据','一张账单只算一个成绩为准','不能兑换现金，不找零','不能与其他优惠同时使用']).map(t=>`<li>${esc(t)}</li>`).join('');
+  $('#vTerms').innerHTML=(snack?['下次来店才能用（第二天起）','14 天内有效','当次堂食满 RM30 才可兑换','芋圆冰或盐酥鸡，二选一','每张单限兑换一份','不能兑换现金，不能转让']:[`有效期至 ${fmt(lastDay(v.expires_at))}`,'只限堂食，每张单限用一张','需出示得奖当周在本店消费满 RM30 的单据','一张账单只算一个成绩为准','不能兑换现金，不找零','不能与其他优惠同时使用']).map(t=>`<li>${esc(t)}</li>`).join('');
   try{$('#vQr').innerHTML='';if(window.qrcode){const q=qrcode(0,'M');q.addData(v.code);q.make();$('#vQr').innerHTML=q.createSvgTag({cellSize:4,margin:0})}}catch(e){}
-  setReal(v)}
+  saveV(v.code);setReal(v)}
 function setReal(v){const used=!!v.redeemed_at;$('#vc').classList.toggle('used',used);$('#vStamp').hidden=!used;
-  $('#vState').innerHTML=used?`<span style="color:#D63A2B">已使用 · ${esc(hm(v.redeemed_at))}${v.bill?' · 单号 '+esc(v.bill):''}</span>`:v.expired?'<span style="color:#D63A2B">已过期</span>':'<span class="ok">可以使用</span>';
-  $('#vRedeem').hidden=used||v.expired;$('#vRedeem').onclick=()=>redeemModal(v.code,setReal)}
+  $('#vState').innerHTML=used?`<span style="color:#D63A2B">已使用 · ${esc(hm(v.redeemed_at))}${v.bill?' · 单号 '+esc(v.bill):''}</span>`:v.expired?'<span style="color:#D63A2B">已过期</span>':v.not_yet?'<span class="ok" style="color:#B26B00">明天起可以用（下次来店）</span>':'<span class="ok">可以使用</span>';
+  $('#vRedeem').hidden=used||v.expired||v.not_yet;$('#vRedeem').onclick=()=>redeemModal(v.code,setReal)}
 /* admin */
 let APIN='';try{APIN=sessionStorage.getItem('xmd_apin')||''}catch(e){}
 $('#aF').addEventListener('submit',e=>{e.preventDefault();APIN=$('#aPin').value;loadAdmin()});
@@ -889,6 +910,8 @@ async function loadAdmin(){$('#aErr').textContent='';
   <div class="card"><div class="fun" style="font-size:22px">现金券得奖者</div>${d.winners.length?`<ul class="alist">${d.winners.map(w=>`<li><span><b>第 ${w.rank} 名 RM${w.amount}</b> · ${esc(w.n)} · ${esc(w.phone)}<small>${esc(fmt(new Date(w.week_start+'T12:00:00')))} 那周 · ${w.redeemed_at?'已使用 '+esc(hm(w.redeemed_at)):'未使用'}</small></span><a class="btn wa" href="https://wa.me/${waNum(w.phone)}?text=${encodeURIComponent(wMsg(w))}" target="_blank" rel="noopener">WhatsApp 发券</a></li>`).join('')}</ul>`:'<p class="sub">还没有得奖者。每个星期一中午 12 点系统会自动选出上周前三名，出现在这里。</p>'}</div>
   <div class="card"><div class="fun" style="font-size:22px">本周排行（完整电话）</div><ol class="alist">${d.board.map((r,k)=>`<li><span><b>${k+1}. ${esc(r.n)}</b> · ${esc(r.phone)}</span><b>${r.s}</b></li>`).join('')||'<li><span>本周还没有人玩</span></li>'}</ol></div>
   <div class="card"><div class="fun" style="font-size:22px">愿意收优惠的客户（${d.optins.length} 人）</div><p class="sub">这些客人勾了「愿意收到优惠消息」，可以加进 WhatsApp 广播名单。</p><button class="btn alt" id="aCopy">复制名单（Excel 可贴）</button><p class="note" id="aCopyMsg"></p><ol class="alist">${d.optins.slice(0,50).map(o=>`<li><span>${esc(o.n)} · ${esc(o.phone)}</span><small>${esc(hm(o.at))}</small></li>`).join('')}</ol>${d.optins.length>50?'<p class="note">只显示最新 50 人，复制会包含全部。</p>':''}</div>
+  <div class="card"><div class="fun" style="font-size:22px">🎄 圣诞大奖（12 月最高分）</div><ol class="alist">${(d.xmas&&d.xmas.top||[]).map(r=>`<li><span><b>${r.rk}. ${esc(r.n)}</b> · ${esc(r.p)}<small>${esc(hm(r.at))}</small></span><b>${r.s}</b></li>`).join('')||'<li><span>还没有人</span></li>'}</ol></div>
+  <div class="card"><div class="fun" style="font-size:22px">上周报告</div><pre class="rep">${esc(d.report||'')}</pre><a class="btn wa" href="https://wa.me/601136626968?text=${encodeURIComponent(d.report||'')}" target="_blank" rel="noopener">WhatsApp 发给 011-36626968</a></div>
   <button class="btn alt" id="aRef">刷新</button><button class="btn alt" id="aOut">登出</button>`;
   $('#aRef').onclick=loadAdmin;$('#aOut').onclick=()=>{APIN='';try{sessionStorage.removeItem('xmd_apin')}catch(e){}$('#aBody').hidden=true;$('#aF').hidden=false;$('#aPin').value=''};
   $('#aCopy').onclick=async()=>{const t='昵称\t电话\t同意时间\n'+d.optins.map(o=>`${o.n}\t+6${o.phone}\t${hm(o.at)}`).join('\n');try{await navigator.clipboard.writeText(t);$('#aCopyMsg').textContent='已复制，可以直接贴到 Excel 或 Google Sheets。'}catch(e){$('#aCopyMsg').textContent='复制不了，请长按下面的名单复制。'}};
@@ -916,28 +939,34 @@ $('#sCamBtn').onclick=async()=>{if(camStream){stopCam();return}
   catch(e){stopCam();$('#sCamMsg').textContent='开不到相机。请允许相机权限，或者用下面手动输入券号。'}};
 function pickCode(t){t=String(t).trim();const m=t.match(/#v-([A-Za-z0-9-]+)/);if(m)t=m[1];t=t.toUpperCase();return /^XMD-[A-Z0-9-]{4,30}$/.test(t)?t:null}
 $('#sCodeBtn').onclick=()=>{const c=pickCode($('#sCode').value);if(!c){$('#sRes').hidden=false;$('#sRes').innerHTML='<p class="err">券号格式不对，应该是 XMD- 开头</p>';return}staffLookup(c)};
+$('#sPhBtn').onclick=async()=>{const box=$('#sRes');box.hidden=false;box.innerHTML='<p class="sub">查询中…</p>';
+  let r;try{r=await rpc('game_staff_find',{p_pin:SPIN,p_phone:$('#sPh').value})}catch(e){box.innerHTML=`<p class="err">${e.code==='locked'?'PIN 错太多次，请 10 分钟后再试':NETMSG}</p>`;return}
+  if(r.error){box.innerHTML='<p class="err">PIN 已失效，请重新登入</p>';$('#sOut').click();return}
+  if(!r.list.length){box.innerHTML='<p class="err">这个电话最近 60 天没有券</p>';return}
+  box.innerHTML='<div class="fun" style="font-size:20px">这个电话的券</div>'+r.list.map(v=>`<button type="button" class="myv${v.redeemed_at||v.expired?' dim':''}" data-c="${esc(v.code)}"><b>${v.kind==='snack'?'小吃券':'RM'+v.amount+' 现金券'}</b><span>${v.redeemed_at?'已使用':v.expired?'已过期':v.not_yet?'明天起可以用':'可以使用'} · ${esc(v.code)}</span><i>选 ›</i></button>`).join('');
+  box.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>staffLookup(b.dataset.c))};
 const fullTime=t=>{const d=new Date(t);return `${d.getMonth()+1}月${d.getDate()}日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 async function staffLookup(code){const box=$('#sRes');box.hidden=false;box.innerHTML='<p class="sub">查询中…</p>';box.scrollIntoView({behavior:'smooth',block:'start'});
   let v;try{v=await rpc('game_voucher',{p_code:code})}catch(e){box.innerHTML=`<p class="err">${NETMSG}</p>`;return}
   if(!v){box.innerHTML=`<p class="err">找不到这张券（${esc(code)}）</p>`;return}
-  const snack=v.kind==='snack',st=v.redeemed_at?'used':v.expired?'exp':'ok';
+  const snack=v.kind==='snack',st=v.redeemed_at?'used':v.expired?'exp':v.not_yet?'wait':'ok';
   box.innerHTML=`<div class="sres ${st}"><div class="sbig">${snack?'小吃一份':'RM'+v.amount+' 现金券'}</div>
-    <div class="sstate">${st==='used'?'❌ 已经用过了 · '+esc(hm(v.redeemed_at))+(v.bill?' · 单号 '+esc(v.bill):''):st==='exp'?'❌ 已过期':'✅ 可以使用'}</div></div>
+    <div class="stime">玩游戏时间：<b>${v.played_at?esc(fullTime(v.played_at)):'-'}</b> · ${v.score??'-'} 分</div><div class="sstate">${st==='used'?'❌ 已经用过了 · '+esc(hm(v.redeemed_at))+(v.bill?' · 单号 '+esc(v.bill):''):st==='exp'?'❌ 已过期':st==='wait'?'⏳ 还不能用：小吃券要下次来店（明天起）':'✅ 可以使用'}</div></div>
     <table class="stab"><tr><td>券号</td><td>${esc(v.code)}</td></tr><tr><td>持券人</td><td>${esc(v.n)}（${esc(v.p)}）</td></tr>
     <tr><td>奖项</td><td>${snack?'达标小吃券':'第 '+(+v.week_no)+' 周 · 第 '+v.rank+' 名'}</td></tr>
     <tr><td>分数</td><td>${v.score??'-'}</td></tr>
     <tr><td><b>玩游戏时间</b></td><td><b>${v.played_at?esc(fullTime(v.played_at)):'-'}</b></td></tr>
     <tr><td>有效期至</td><td>${esc(fmt(lastDay(v.expires_at)))}</td></tr></table>
-    ${st==='ok'?`<div class="scheck"><b>兑换前请核对：</b><br>① 客人的单据${snack?'是这一桌现在这张单、满 RM30':'日期时间跟上面「玩游戏时间」对得上（同一天、同一段时间），满 RM30'}<br>② 一张单只能领一次奖</div>
-    <label for="sBill">这张账单的单号（必填）</label><input type="text" id="sBill" maxlength="20" autocomplete="off"><p class="err" id="sBErr"></p>
+    ${st==='ok'?`<div class="scheck"><b>兑换前看一眼：</b><br>${snack?'① 客人这一餐的单 <b>满 RM30</b><br>② 送 <b>芋圆冰</b> 或 <b>盐酥鸡</b>（客人选一样）':'① 客人拿出 <b>'+esc(fullTime(v.played_at))+'</b> 那天的单据，日期对得上、满 RM30<br>② 这一餐也要堂食'}</div>
+    <label for="sBill">单号（最后 4 位就可以）</label><input type="text" id="sBill" inputmode="numeric" maxlength="20" autocomplete="off" style="font-size:22px;letter-spacing:2px"><p class="err" id="sBErr"></p>
     <button class="btn" type="button" id="sRedeem">确认兑换</button>`:''}
     <button class="btn alt" type="button" id="sNext">扫下一张</button>`;
   $('#sNext').onclick=()=>{box.hidden=true;$('#sCode').value='';window.scrollTo({top:0,behavior:'smooth'})};
   if(st==='ok')$('#sRedeem').onclick=async()=>{const b=$('#sBill').value.trim();if(!b){$('#sBErr').textContent='请输入单号';return}
     $('#sRedeem').disabled=true;
     try{const r=await rpc('game_redeem',{p_code:v.code,p_pin:SPIN,p_bill:b});
-      if(r.error){$('#sRedeem').disabled=false;$('#sBErr').textContent={bad_pin:'PIN 已失效，请重新登入',need_bill:'请输入单号',bill_used:'这张单已经领过奖了（'+(r.other||'')+'）',already_redeemed:'这张券已经用过了',expired:'这张券已过期'}[r.error]||r.error;if(r.error==='bad_pin')$('#sOut').click();return}
-      audio();sfx('cash');await staffLookup(v.code);const pos=document.createElement('div');pos.className='scheck';pos.style.background='#e7f6ea';pos.innerHTML=`<b>✅ 兑换成功！现在请在 POS 操作：</b><br>${snack?'加一份小吃，价钱打 0（免费）':'这张单扣 RM'+v.amount}<br>备注写券号：<b>${esc(v.code)}</b>`;box.insertBefore(pos,box.children[1])}
+      if(r.error){$('#sRedeem').disabled=false;$('#sBErr').textContent={bad_pin:'PIN 已失效，请重新登入',need_bill:'请输入单号最后 4 位',next_visit:'小吃券要下次来店（明天起）才能用',bill_used:'这张单已经领过奖了（'+(r.other||'')+'）',already_redeemed:'这张券已经用过了',expired:'这张券已过期'}[r.error]||r.error;if(r.error==='bad_pin')$('#sOut').click();return}
+      audio();sfx('cash');await staffLookup(v.code);const pos=document.createElement('div');pos.className='scheck';pos.style.background='#e7f6ea';pos.innerHTML=`<b>✅ 兑换成功！现在请在 POS 操作：</b><br>${snack?'加一份芋圆冰或盐酥鸡，价钱打 0（免费）':'这张单扣 RM'+v.amount}<br>备注写券号：<b>${esc(v.code)}</b>`;box.insertBefore(pos,box.children[1])}
     catch(e){$('#sRedeem').disabled=false;$('#sBErr').textContent=e.code==='locked'?'PIN 错太多次，请 10 分钟后再试':NETMSG}}}
 function route(){if(location.hash!=='#staff')stopCam();if(location.hash==='#staff'){show('staff');window.scrollTo(0,0);if(SPIN)staffIn();return}if(location.hash==='#admin'){show('admin');window.scrollTo(0,0);if(APIN&&$('#aBody').hidden)loadAdmin();return}if(location.hash.startsWith('#v-')){realVoucher(decodeURIComponent(location.hash.slice(3)));return}if(location.hash==='#rank'){$('#voucher').hidden=true;show('start');tab('rank');window.scrollTo(0,0);return}if(location.hash.startsWith('#voucher'))showVoucher();else if(!$('#voucher').hidden||!$('#admin').hidden||!$('#staff').hidden){show('start');tab('play')}}
 window.addEventListener('hashchange',route);window.addEventListener('load',route);
