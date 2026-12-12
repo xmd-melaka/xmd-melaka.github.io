@@ -486,7 +486,7 @@ async function loadMyV(){const box=$('#myV');const cs=myCodes();if(!cs.length){b
     return `<a class="myv${v.redeemed_at||v.expired?' dim':''}" href="#v-${esc(v.code)}"><b>${sn?'小吃券':'RM'+v.amount+' 现金券'}</b><span>${stt}${!v.redeemed_at&&!v.expired?' · 到 '+esc(fmt(lastDay(v.expires_at))):''}</span><i>打开 ›</i></a>`};
   $('#myVList').innerHTML=live.map(row).join('')+old.map(row).join('')}
 function recall(){try{return JSON.parse(localStorage.getItem('xmd_me')||'null')}catch(e){return null}}
-const TH=850, QP=11, qp=g=>g.size>=7?18:g.size>=5?14:QP, WP=9, FP=24, GAME=90;
+const TH=900, QP=11, qp=g=>g.size>=7?18:g.size>=5?14:QP, WP=9, FP=24, GAME=90;
 const DISH={lrf:{n:'卤肉饭',c:3},zb:{n:'抓饼',c:3.5},ysj:{n:'盐酥鸡',c:4},sbj:{n:'三杯鸡',c:5},wh:{n:'卤五花肉',c:4.5},mx:{n:'蚵仔面线',c:3.5},xhb:{n:'巧克力雪花冰',c:3},
   qtb:{n:'青提雪花冰',c:3},ycj:{n:'药材鸡',c:5},hg:{n:'经典火锅',c:5},ts:{n:'厚切土司',c:3},sd:{n:'水果苏打',c:2.5},ay:{n:'爱玉冰',c:2.5},dg:{n:'地瓜条',c:3.5},tbl:{n:'甜不辣',c:3.5},jp:{n:'XXL鸡排',c:4.5},jzg:{n:'炸金针菇',c:3.5}};
 const ALL=Object.keys(DISH),PER=7;
