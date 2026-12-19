@@ -500,7 +500,7 @@ async function loadMyV(){const box=$('#myV');const cs=myCodes();if(!cs.length){b
     return `<a class="myv${v.redeemed_at||v.expired?' dim':''}" href="#v-${esc(v.code)}"><b>${sn?'小吃券':'RM'+v.amount+' 现金券'}</b><span>${stt}${!v.redeemed_at&&!v.expired?' · 到 '+esc(fmt(lastDay(v.expires_at))):''}</span><i>打开 ›</i></a>`};
   $('#myVList').innerHTML=live.map(row).join('')+old.map(row).join('')}
 function recall(){try{return JSON.parse(localStorage.getItem('xmd_me')||'null')}catch(e){return null}}
-const TH=1000, QP=11, VQ=5, VW=5, VF=16, qp=g=>g.vip?VQ:g.size>=7?18:g.size>=5?14:QP, WP=9, FP=24, GAME=90;
+const TH=900, QP=11, VQ=5, VW=5, VF=16, qp=g=>g.vip?VQ:g.size>=7?18:g.size>=5?14:QP, WP=9, FP=24, GAME=90;
 const wpOf=t=>t.g&&t.g.vip?VW:WP, fpOf=t=>t.g&&t.g.vip?VF:FP;
 let MIS={d:null,n:3,b:100};
 const DISH={lrf:{n:'卤肉饭',c:3},zb:{n:'抓饼',c:3.5},ysj:{n:'盐酥鸡',c:4},sbj:{n:'三杯鸡',c:5},wh:{n:'卤五花肉',c:4.5},mx:{n:'蚵仔面线',c:3.5},xhb:{n:'巧克力雪花冰',c:3},
