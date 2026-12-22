@@ -287,6 +287,7 @@ body:not(.testing) .test{display:none!important}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{top:105%;transform:rotate(720deg) translateX(40px)}}
 .coupon{animation:pulse 1s ease-in-out 3}@keyframes pulse{50%{transform:scale(1.05)}}
+.bcrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06)}.bcrow>span{flex:1}.bcrow small{display:block;opacity:.6}.bcrow .btn{width:auto;margin:0;padding:8px 16px}.bcrow.done{opacity:.55}
 </style>
 </head>
 <body>
@@ -949,6 +950,25 @@ $('#aF').addEventListener('submit',e=>{e.preventDefault();APIN=$('#aPin').value;
 const waNum=p=>'6'+p;
 function confirmDraw(){return true}
 const drawMsg=w=>`恭喜 ${w.n}！🎄 你在「西门町出餐挑战」圣诞抽奖中得到 RM50 圣诞礼物！\n\n请在 12 月 31 日前来西门町台湾总汇，把这个信息给服务员看就可以领取（领奖不需消费）。圣诞快乐！`;
+const BC_DEF=`冬至快乐，{名字}！🥣
+愿这个冬天温暖常在，团团圆圆，健康平安，万事顺心！
+
+谢谢你来西门町玩「出餐挑战」❤️
+🎄 圣诞抽奖还剩最后几天（到 24/12），每来一天玩一局就多 1 次机会，抽 5 份 RM50 圣诞礼物！
+
+— 西门町台湾总汇 Ayer Keroh`;
+function bcGet(k,def){try{return localStorage.getItem(k)??def}catch(e){return def}}
+function bcSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function initBroadcast(list){const ta=$('#bcMsg');ta.value=bcGet('xmd_bc_msg',BC_DEF);
+  let sent=new Set(JSON.parse(bcGet('xmd_bc_sent','[]')));
+  const draw=()=>{const msg=ta.value;
+    $('#bcProg').innerHTML=`已发 <b>${list.filter(o=>sent.has(o.phone)).length}</b> / ${list.length} 人`;
+    $('#bcList').innerHTML=list.map(o=>{const done=sent.has(o.phone),txt=msg.split('{名字}').join(o.n);
+      return `<div class="bcrow${done?' done':''}"><span><b>${esc(o.n)}</b><small>${esc(o.phone)}</small></span><a class="btn wa" data-ph="${esc(o.phone)}" href="https://wa.me/6${esc(o.phone)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${done?'✓ 已发（再发）':'发送'}</a></div>`}).join('');
+    $('#bcList').querySelectorAll('[data-ph]').forEach(a=>a.addEventListener('click',()=>{sent.add(a.dataset.ph);bcSet('xmd_bc_sent',JSON.stringify([...sent]));setTimeout(draw,300)}))};
+  ta.oninput=()=>{bcSet('xmd_bc_msg',ta.value);draw()};
+  $('#bcReset').onclick=()=>{sent=new Set();bcSet('xmd_bc_sent','[]');draw()};
+  draw()}
 function drawLi(w){return `<li><span><b>第 ${w.place} 位 · ${esc(w.n)}</b> · ${esc(w.p)}<small>${w.t} 次机会</small></span><a class="btn wa" href="https://wa.me/${waNum(w.p)}?text=${encodeURIComponent(drawMsg(w))}" target="_blank" rel="noopener">WhatsApp 通知</a></li>`}
 async function loadAdmin(){$('#aErr').textContent='';
   let d;try{d=await rpc('game_admin',{p_pin:APIN})}catch(e){$('#aErr').textContent=e.code==='locked'?'PIN 错太多次，请 10 分钟后再试':NETMSG;return}
@@ -961,6 +981,7 @@ async function loadAdmin(){$('#aErr').textContent='';
     <p class="note">本周正式局 ${d.week.plays} 局 · ${d.week.players} 人 · 累计玩家 ${d.players_total} 人</p></div>
   <div class="card"><div class="fun" style="font-size:22px">现金券得奖者</div>${d.winners.length?`<ul class="alist">${d.winners.map(w=>`<li><span><b>第 ${w.rank} 名 RM${w.amount}</b> · ${esc(w.n)} · ${esc(w.phone)}<small>${esc(fmt(new Date(w.week_start+'T12:00:00')))} 那周 · ${w.redeemed_at?'已使用 '+esc(hm(w.redeemed_at)):'未使用'}</small></span><a class="btn wa" href="https://wa.me/${waNum(w.phone)}?text=${encodeURIComponent(wMsg(w))}" target="_blank" rel="noopener">WhatsApp 发券</a></li>`).join('')}</ul>`:'<p class="sub">还没有得奖者。每个星期一中午 12 点系统会自动选出上周前三名，出现在这里。</p>'}</div>
   <div class="card"><div class="fun" style="font-size:22px">本周排行（完整电话）</div><ol class="alist">${d.board.map((r,k)=>`<li><span><b>${k+1}. ${esc(r.n)}</b> · ${esc(r.phone)}</span><b>${r.s}</b></li>`).join('')||'<li><span>本周还没有人玩</span></li>'}</ol></div>
+  <div class="card" id="bcCard"><div class="fun" style="font-size:22px">📣 群发 WhatsApp（${d.optins.length} 人）</div><p class="sub">只发给勾了「愿意收优惠」的客人。按「发送」会打开 WhatsApp、文字已经填好；要发图片就在 WhatsApp 里加上图片再按发送。<b>{名字}</b> 会自动换成客人的昵称。</p><textarea id="bcMsg" rows="9" style="width:100%;font:inherit;font-size:15px;padding:10px;border-radius:10px;border:1px solid #ddd"></textarea><p class="sub" id="bcProg" style="margin:8px 0"></p><div id="bcList"></div><button class="btn alt" type="button" id="bcReset">开始新一轮（清除已发记录）</button></div>
   <div class="card"><div class="fun" style="font-size:22px">愿意收优惠的客户（${d.optins.length} 人）</div><p class="sub">这些客人勾了「愿意收到优惠消息」，可以加进 WhatsApp 广播名单。</p><button class="btn alt" id="aCopy">复制名单（Excel 可贴）</button><p class="note" id="aCopyMsg"></p><ol class="alist">${d.optins.slice(0,50).map(o=>`<li><span>${esc(o.n)} · ${esc(o.phone)}</span><small>${esc(hm(o.at))}</small></li>`).join('')}</ol>${d.optins.length>50?'<p class="note">只显示最新 50 人，复制会包含全部。</p>':''}</div>
   <div class="card"><div class="fun" style="font-size:22px">🎄 圣诞抽奖</div><p class="sub">${d.draw.people} 人参加 · ${d.draw.tickets} 次机会 · 抽 ${d.draw.n} 份 ${esc(d.draw.prize)}</p><div id="drawStage" class="drawstage">${d.draw.winners.length?'':'🎁'}</div><ol class="alist" id="drawWin">${d.draw.winners.map(w=>drawLi(w)).join('')}</ol>${d.draw.winners.length?'':d.draw.can_draw?'<button class="btn" id="drawGo">开始抽奖（只能抽一次）</button>':`<p class="note">12 月 25 日起才能抽奖（报名到 ${esc(d.draw.end)}）。</p>`}</div>
   <div class="card"><div class="fun" style="font-size:22px">上周报告</div><pre class="rep">${esc(d.report||'')}</pre><a class="btn wa" href="https://wa.me/601136626968?text=${encodeURIComponent(d.report||'')}" target="_blank" rel="noopener">WhatsApp 发给 011-36626968</a></div>
@@ -974,6 +995,7 @@ async function loadAdmin(){$('#aErr').textContent='';
       st.innerHTML=`🎉 ${esc(w.n)}`;sfx('cash');$('#drawWin').insertAdjacentHTML('beforeend',drawLi(w));await new Promise(ok=>setTimeout(ok,1800))}
     $('#drawStage').textContent='🎄 抽奖完成！'};
   $('#aRef').onclick=loadAdmin;$('#aOut').onclick=()=>{APIN='';try{sessionStorage.removeItem('xmd_apin')}catch(e){}$('#aBody').hidden=true;$('#aF').hidden=false;$('#aPin').value=''};
+  initBroadcast(d.optins);
   $('#aCopy').onclick=async()=>{const t='昵称\t电话\t同意时间\n'+d.optins.map(o=>`${o.n}\t+6${o.phone}\t${hm(o.at)}`).join('\n');try{await navigator.clipboard.writeText(t);$('#aCopyMsg').textContent='已复制，可以直接贴到 Excel 或 Google Sheets。'}catch(e){$('#aCopyMsg').textContent='复制不了，请长按下面的名单复制。'}};
 }
 /* staff scan */
