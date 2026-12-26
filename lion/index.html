@@ -136,7 +136,7 @@ addEventListener('contextmenu',e=>e.preventDefault());
 function launch(dist){const L=G.lion,from={x:L.x,y:L.y};const tx=L.x+dist;
   // 判断落点
   const cur=G.poles[G.cur],nxt=G.poles[G.cur+1];let land=null,idx=-1;
-  for(let i=G.cur;i<=G.cur+2&&i<G.poles.length;i++){const p=G.poles[i];if(tx>=p.x-p.w/2&&tx<=p.x+p.w/2){land=p;idx=i;break}}
+  for(let i=G.cur;i<=G.cur+1&&i<G.poles.length;i++){const p=G.poles[i];if(tx>=p.x-p.w/2&&tx<=p.x+p.w/2){land=p;idx=i;break}}
   const toY=land?land.top:H+80;
   G.jump={from,to:{x:tx,y:toY},t:0,dur:Math.max(.32,Math.min(.5,dist/700)),land,idx,peak:60+dist*.35};
   G.state='jump';G.jumps++;sfx('drum')}
