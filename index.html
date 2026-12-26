@@ -317,7 +317,7 @@ body:not(.testing) .test{display:none!important}
       <a class="mv" href="#voucher"><span class="mv-top"><img src="img/emblem.png" alt="">第 1 名</span><b>RM88</b><span class="mv-bot">现金券 · 点我看</span></a><a class="mv" href="#voucher-48"><span class="mv-top"><img src="img/emblem.png" alt="">第 2 名</span><b>RM48</b><span class="mv-bot">现金券 · 点我看</span></a><a class="mv" href="#voucher-28"><span class="mv-top"><img src="img/emblem.png" alt="">第 3 名</span><b>RM28</b><span class="mv-bot">现金券 · 点我看</span></a>
     </div>
     <div class="rec" id="recStart" style="margin-top:10px"></div>
-    <a class="xmasbar" href="#rank" id="xmasStart">🎄 <span><b>圣诞抽奖</b> · 抽 <b>5 份 RM50 圣诞礼物</b><br><small>12 月 1–24 日每天玩一局正式挑战 = 1 次机会 · 点我看</small></span></a>
+    <a class="xmasbar" href="#rank" id="xmasStart">🎄 <span><b>圣诞抽奖</b> · 抽 <b>5 份 RM50 圣诞礼物</b><br><small>12 月 1–25 日每天玩一局正式挑战 = 1 次机会 · 点我看</small></span></a>
   </div>
   <div class="card">
     <div class="fun" style="font-size:22px">奖品怎么拿？</div>
@@ -354,7 +354,7 @@ body:not(.testing) .test{display:none!important}
         <li>参加资格：堂食单张账单消费满 RM30。</li><li><b>一张账单只算一个成绩为准</b>：同一张单多人玩，只能用其中一个成绩领奖；领奖时员工会登记单号，同一张单不能领两次。</li>
         <li>每个电话号码每天（马来西亚时间）有一局练习（不计分）和一局正式挑战；排行榜和小吃只算正式局，每周取个人最高分排名。</li>
         <li>每周一至周日计算，星期一中午公布得奖者，并以 WhatsApp 通知。</li>
-        <li>现金券以 WhatsApp 发送专属链接；使用时须出示比赛当周在本店消费满 RM30 的单据。</li><li>小吃券<b>每桌每次用餐只送一份</b>（同一桌多人玩，最先达标的人拿）；每天名额有限，送完即止；只限这一餐即场兑换（玩完 3 小时内有效），账单满 RM30 可兑换芋圆冰或盐酥鸡一份。</li><li>圣诞抽奖：12 月 1 日至 24 日，每天完成一局正式挑战得 1 次抽奖机会（同一天只算一次，来越多天机会越多）。参加抽奖不需额外消费。12 月 25 日在店内公开抽出 5 位，每位获得 RM50 圣诞礼物，以 WhatsApp 通知，12 月 31 日前来店领取，领奖不需消费。</li>
+        <li>现金券以 WhatsApp 发送专属链接；使用时须出示比赛当周在本店消费满 RM30 的单据。</li><li>小吃券<b>每桌每次用餐只送一份</b>（同一桌多人玩，最先达标的人拿）；每天名额有限，送完即止；只限这一餐即场兑换（玩完 3 小时内有效），账单满 RM30 可兑换芋圆冰或盐酥鸡一份。</li><li>圣诞抽奖：12 月 1 日至 25 日，每天完成一局正式挑战得 1 次抽奖机会（同一天只算一次，来越多天机会越多）。参加抽奖不需额外消费。12 月 26 日在店内公开抽出 5 位，每位获得 RM50 圣诞礼物，以 WhatsApp 通知，12 月 31 日前来店领取，领奖不需消费。</li>
         <li>现金券有效期 30 天，从下次来店开始使用；只限堂食，每张单限用一张，不能兑换现金，不能与其他优惠同时使用。</li>
         <li>得奖通知只用于本活动。只有勾选「愿意收到优惠消息」的玩家，才会收到西门町的优惠讯息，随时回复 STOP 即可取消。</li>
         <li>如发现作弊，西门町有权取消成绩及奖项。</li>
@@ -567,7 +567,7 @@ async function renderRank(){
       $('#xmasCard .fun').textContent='🎄 圣诞抽奖';
       if(x.winners.length){$('#xmasTxt').innerHTML=`恭喜以下 ${x.winners.length} 位得到 <b>${esc(x.prize)}</b>！我们会用 WhatsApp 通知，12 月 31 日前来店领取。`;
         $('#xmasList').innerHTML=x.winners.map(w=>`<li class="${w.me?'me':''}"><span class="rk">🎁</span><span>${esc(w.n)}${w.me?'（你！）':''}<small>${esc(w.p)}</small></span><b></b></li>`).join('');$('#xmasMe').textContent=''}
-      else{$('#xmasTxt').innerHTML=`12 月 1 日至 24 日，<b>每天玩一局正式挑战 = 1 次机会</b>，来越多天机会越多！12 月 25 日店内公开抽出 <b>${x.n} 份 ${esc(x.prize)}</b>。`;
+      else{$('#xmasTxt').innerHTML=`12 月 1 日至 25 日，<b>每天玩一局正式挑战 = 1 次机会</b>，来越多天机会越多！12 月 26 日店内公开抽出 <b>${x.n} 份 ${esc(x.prize)}</b>。`;
         $('#xmasList').innerHTML=`<li><span class="rk">👥</span><span>已经有 <b>${x.people}</b> 人参加<small>一共 ${x.tickets} 次机会</small></span><b></b></li>`;
         $('#xmasMe').textContent=x.mine?`你目前有 ${x.mine} 次机会。明天再来玩，就多 1 次！`:(x.open?'玩一局正式挑战，就有 1 次抽奖机会。':'')}}
     $('#lastWeek').innerHTML=d.last_week.length?d.last_week.map(r=>`<li><span>第 ${r.rk} 名 · ${esc(r.n)}</span><b>RM${r.amt}</b></li>`).join(''):'<li><span>第一周，还没有得奖者</span><b></b></li>';
