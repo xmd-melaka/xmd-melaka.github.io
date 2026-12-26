@@ -105,19 +105,21 @@ $('snd').onclick=e=>{e.stopPropagation();muted=!muted;$('snd').textContent=muted
 ['pointerdown','pointerup'].forEach(ev=>$('snd').addEventListener(ev,e=>e.stopPropagation()));
 
 /* ---------- 游戏状态 ---------- */
-const MAXHOLD=1800, PX_PER_MS=0.24;   // 按 1 秒 ≈ 跳 240，比较好控制
+const MAXHOLD=1600, PX_PER_MS=0.27;   // 按 1 秒 ≈ 跳 240，比较好控制
 let G=null,best=+(localStorage.getItem('xmd_lion_best')||0);$('best').textContent='最高 '+best;
 function newGame(){const r=rng(hash('lion'+dayKey));
   G={r,poles:[],cur:0,score:0,combo:0,maxCombo:0,perf:0,jumps:0,state:'idle',hold:0,holdStart:0,cam:0,camT:0,
      lion:{x:0,y:0,sq:1,rot:0,face:1},jump:null,fallV:0,parts:[],t0:performance.now(),over:false};
   addPole(70,115,H*.36,null);for(let i=0;i<4;i++)addPole();
-  const p=G.poles[0];G.lion.x=p.x;G.lion.y=p.top;G.cam=0;G.camT=p.x-110;G.cam=G.camT;
+  const p=G.poles[0];G.lion.x=p.x;G.lion.y=p.top;G.rel=0;G.time=0;G.cam=0;G.camT=p.x-110;G.cam=G.camT;
   setScore(0)}
 function addPole(x,w,h,kind){const r=G.r,n=G.poles.length,last=G.poles[n-1];
-  if(x===undefined){const gapMin=35,gapMax=Math.min(150,80+n*2.5);x=last.x+last.w/2+ (gapMin+r()*(gapMax-gapMin)) ;
-    w=Math.max(50,112-n*.9-r()*14);h=H*.30+r()*H*.16;const k=r();kind=(n>3&&k<.12)?'hongbao':(n>2&&k<.30)?'dish':null}
+  if(x===undefined){const gapMin=40,gapMax=Math.min(185,90+n*3.5);x=(last.bx??last.x)+last.w/2+ (gapMin+r()*(gapMax-gapMin)) ;
+    w=Math.max(40,104-n*1.2-r()*14);h=H*.30+r()*H*.16;const k=r();kind=(n>3&&k<.12)?'hongbao':(n>2&&k<.30)?'dish':null}
   const pole={x:x+0,w,top:H-h,h,kind,dish:kind==='dish'?DISH[Math.floor(r()*DISH.length)]:null,got:false};
   if(x!==undefined&&n>0)pole.x=x+w/2- (last?0:0);
+  pole.bx=pole.x;pole.amp=0;
+  if(n>=12&&r()<.35){pole.amp=14+r()*16;pole.sp=1.6+r()*1.2;pole.ph=r()*6.28}   // 第 12 根以后，有些桩会左右摇
   G.poles.push(pole)}
 function setScore(s){G.score=s;$('score').textContent=s}
 function pop(txt){const p=$('pop');p.textContent=txt;p.style.opacity=1;p.style.transform='translateX(-50%) translateY(0)';clearTimeout(pop.t);
@@ -142,9 +144,11 @@ function launch(dist){const L=G.lion,from={x:L.x,y:L.y};const tx=L.x+dist;
 function landed(){const j=G.jump,L=G.lion;G.jump=null;
   if(!j.land){G.state='fall';G.fallV=0;sfx('fall');return}
   L.x=j.to.x;L.y=j.to.y;L.sq=.7;
+  if(j.land.amp&&(L.x<j.land.x-j.land.w/2||L.x>j.land.x+j.land.w/2)){G.state='fall';G.fallV=0;sfx('fall');return}   // 摇动的桩跑开了
+  G.rel=L.x-j.land.x;
   if(j.idx===G.cur){G.state='idle';if(pending){pending=false;beginCharge()}return}         // 跳太近，还在原桩
   const p=j.land,off=Math.abs(L.x-p.x);let gain;
-  if(off<=p.w*.24){G.combo++;G.perf++;gain=Math.min(10,2*G.combo);sfx('gong');pop(G.combo>1?`正中间！×${G.combo}  +${gain}`:`正中间！+${gain}`);burst(L.x,L.y,'#FFD65A',18)}
+  if(off<=p.w*.2){G.combo++;G.perf++;gain=Math.min(10,2*G.combo);sfx('gong');pop(G.combo>1?`正中间！×${G.combo}  +${gain}`:`正中间！+${gain}`);burst(L.x,L.y,'#FFD65A',18)}
   else{G.combo=0;gain=1;sfx('drum')}
   G.maxCombo=Math.max(G.maxCombo,G.combo);
   if(p.kind==='hongbao'&&!p.got){p.got=true;gain+=5;setTimeout(()=>{sfx('bonus');pop('采青！🧧 +5')},250);burst(L.x,L.y-40,'#E8262E',22)}
@@ -152,7 +156,7 @@ function landed(){const j=G.jump,L=G.lion;G.jump=null;
   const before=G.score;setScore(G.score+gain);
   if(before<TH&&G.score>=TH){setTimeout(()=>{sfx('win');pop('🎁 达标！小吃到手');burst(L.x,L.y-60,'#FFD65A',40)},500)}
   G.cur=j.idx;while(G.poles.length<G.cur+5)addPole();
-  G.camT=G.poles[G.cur].x-110;G.state='idle';if(pending){pending=false;beginCharge()}}
+  G.camT=G.poles[G.cur].bx-110;G.state='idle';if(pending){pending=false;beginCharge()}}
 
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1.5+Math.random()*3.5;G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,life:1,c})}}
 
@@ -196,6 +200,7 @@ function drawPole(p){const x=p.x-G.cam,w=p.w;
   ctx.fillStyle='#F7C548';for(let y=p.top+34;y<H;y+=60)ctx.fillRect(x-w*.28,y+6,w*.56,1.5);
   ctx.fillStyle='#14234d';ctx.beginPath();ctx.ellipse(x,p.top+8,w/2,10,0,0,Math.PI*2);ctx.fill();
   ctx.fillStyle=p.kind==='hongbao'?'#F7C548':'#fff';ctx.beginPath();ctx.ellipse(x,p.top,w/2,10,0,0,Math.PI*2);ctx.fill();
+  if(p.amp){ctx.fillStyle='#4FE3FF';ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillText('◀ 摇 ▶',x,p.top+30)}
   if(EMB.complete){ctx.save();ctx.beginPath();ctx.ellipse(x,p.top,w*.34,7,0,0,Math.PI*2);ctx.clip();ctx.drawImage(EMB,x-w*.34,p.top-7,w*.68,14);ctx.restore()}
   if(p.kind==='hongbao'&&!p.got){drawHongbao(x,p.top-34)}
   if(p.kind==='dish'&&!p.got&&IMG[p.dish]&&IMG[p.dish].complete){const s=34;ctx.save();ctx.beginPath();ctx.arc(x,p.top-26,s/2,0,Math.PI*2);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();ctx.clip();ctx.drawImage(IMG[p.dish],x-s/2,p.top-26-s/2,s,s);ctx.restore();
@@ -229,13 +234,15 @@ function drawLion(){const L=G.lion,x=L.x-G.cam,y=L.y;ctx.save();ctx.translate(x,
   ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.ellipse(1,4,3,2,0,0,Math.PI*2);ctx.fill();         // 鼻
   ctx.restore();ctx.restore()}
 function drawCharge(){if(G.state!=='charge')return;
-  if(G.jumps<3){const d=Math.min(MAXHOLD,performance.now()-G.holdStart)*PX_PER_MS;const gx=G.lion.x+d-G.cam;const n=G.poles[G.cur+1];ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.moveTo(gx,(n?n.top:G.lion.y)-14);ctx.lineTo(gx-7,(n?n.top:G.lion.y)-26);ctx.lineTo(gx+7,(n?n.top:G.lion.y)-26);ctx.fill();ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('教学：箭头到桩子中间就放开',W/2,120)}const k=Math.min(1,(performance.now()-G.holdStart)/MAXHOLD);const x=G.lion.x-G.cam,y=G.lion.y-100;
+  if(G.jumps<2){const d=Math.min(MAXHOLD,performance.now()-G.holdStart)*PX_PER_MS;const gx=G.lion.x+d-G.cam;const n=G.poles[G.cur+1];ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.moveTo(gx,(n?n.top:G.lion.y)-14);ctx.lineTo(gx-7,(n?n.top:G.lion.y)-26);ctx.lineTo(gx+7,(n?n.top:G.lion.y)-26);ctx.fill();ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('教学：箭头到桩子中间就放开',W/2,120)}const k=Math.min(1,(performance.now()-G.holdStart)/MAXHOLD);const x=G.lion.x-G.cam,y=G.lion.y-100;
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x-30,y,60,8);ctx.fillStyle=k<.7?'#FFD65A':'#FF7A2E';ctx.fillRect(x-30,y,60*k,8);ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.strokeRect(x-30,y,60,8)}
 
 /* ---------- 主循环 ---------- */
 let last=performance.now();
 function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;
-  if(G){const L=G.lion;
+  if(G){const L=G.lion;G.time=(G.time||0)+dt;
+    G.poles.forEach(p=>{if(p.amp)p.x=p.bx+p.amp*Math.sin(G.time*p.sp+p.ph)});
+    if((G.state==='idle'||G.state==='charge')&&G.rel!==undefined){L.x=G.poles[G.cur].x+G.rel}
     if(G.state==='jump'){const j=G.jump;j.t+=dt/j.dur;const k=Math.min(1,j.t);
       L.x=j.from.x+(j.to.x-j.from.x)*k;const base=j.land?j.from.y+(j.to.y-j.from.y)*k:j.from.y+(Math.min(j.to.y,j.from.y+60)-j.from.y)*k;L.y=base-Math.sin(k*Math.PI)*j.peak;
       L.rot=Math.sin(k*Math.PI*2)*.15;L.sq=1;
