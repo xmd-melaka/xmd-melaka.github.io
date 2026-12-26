@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>舞狮跳梅花桩 · 西门町（试玩版）</title>
+<title>醒狮跳梅花桩 · 西門町 滷肉飯（试玩版）</title>
 <meta name="theme-color" content="#7A0F12">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#5a0a0d;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color:#fff;
+html,body{margin:0;height:100%;overflow:hidden;background:#1E3570;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color:#fff;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
 [hidden]{display:none!important}
 canvas{display:block;width:100vw;height:100vh;height:100dvh}
 #hud{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 10px) 14px 0;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
 #score{font-size:54px;font-weight:900;line-height:1;text-shadow:0 3px 0 #7a0f12,0 6px 18px rgba(0,0,0,.35)}
 #best{font-size:13px;opacity:.85;margin-top:4px}
-#goal{background:rgba(0,0,0,.28);border:1px solid rgba(255,214,90,.6);border-radius:12px;padding:6px 10px;font-size:13px;text-align:right}
+#goal{background:rgba(15,29,71,.88);border:1px solid rgba(255,214,90,.6);border-radius:12px;padding:6px 10px;font-size:13px;text-align:right}
 #goal b{color:#FFD65A}
 #pop{position:fixed;left:50%;top:26%;transform:translateX(-50%);font-size:30px;font-weight:900;color:#FFD65A;text-shadow:0 3px 0 #7a0f12;opacity:0;transition:opacity .2s,transform .5s;pointer-events:none;white-space:nowrap}
 .panel{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(60,5,8,.55);backdrop-filter:blur(2px)}
 .card{width:min(380px,100%);background:#FFF7E6;color:#4a1a10;border-radius:22px;padding:22px 20px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.4);border:3px solid #E8B33A}
-.card h1{margin:4px 0 6px;font-size:30px;color:#B5121B;letter-spacing:2px}
+.card h1{margin:4px 0 6px;font-size:28px;color:#D9432C;letter-spacing:2px}
 .card p{margin:6px 0;line-height:1.55;font-size:15px}
 .card .big{font-size:56px;font-weight:900;color:#B5121B;line-height:1.1}
-.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:linear-gradient(#E8262E,#B5121B);color:#fff;font-size:19px;font-weight:800;letter-spacing:2px;box-shadow:0 4px 0 #7a0f12;font-family:inherit}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:linear-gradient(#F0644B,#D9432C);color:#fff;font-size:19px;font-weight:800;letter-spacing:2px;box-shadow:0 4px 0 #1E3570;font-family:inherit}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7a0f12}
 .how{display:flex;gap:10px;justify-content:center;margin:12px 0 4px;font-size:13px}
 .how div{flex:1;background:#fff;border-radius:12px;padding:8px 4px;border:1px solid #f0d9a8}
@@ -36,7 +36,7 @@ canvas{display:block;width:100vw;height:100vh;height:100dvh}
 </head>
 <body>
 <canvas id="cv"></canvas>
-<div id="hud"><div><div id="score">0</div><div id="best">最高 0</div></div><div id="goal">跳到 <b id="th">40</b> 分<br>送一份小吃 🎁</div></div>
+<div id="hud"><div style="display:flex;gap:8px;align-items:flex-start"><img src="../img/emblem.png" alt="" style="width:40px;height:40px;border-radius:50%;border:2px solid #fff;margin-top:6px"><div><div id="score">0</div><div id="best">最高 0</div></div></div><div id="goal">跳到 <b id="th">40</b> 分<br>送一份小吃 🎁</div></div>
 <div id="pop"></div>
 <div id="hint">按住屏幕蓄力，放开就跳</div>
 <button id="snd" aria-label="声音">🔊</button>
@@ -44,7 +44,7 @@ canvas{display:block;width:100vw;height:100vh;height:100dvh}
 <div class="panel" id="start">
   <div class="card">
     <span class="tag">试玩版 · 不发券</span>
-    <h1>🦁 舞狮跳梅花桩</h1>
+    <img src="../img/logo.jpg" alt="西門町 滷肉飯" style="width:120px;height:120px;border-radius:16px;margin:-4px auto 2px;display:block"><h1>🦁 醒狮跳梅花桩</h1><p style="margin-top:-4px;color:#1E3570;font-weight:700">西門町 新春挑战</p>
     <p>按住屏幕蓄力，放开让醒狮跳到下一根梅花桩。<br>跳太远或太近，都会掉下去！</p>
     <div class="how"><div><b>✊</b>按住蓄力</div><div><b>🎯</b>跳中间×2</div><div><b>🧧</b>红包桩 +5</div></div>
     <p>跳到 <b id="th2">40</b> 分，送一份小吃 🎁</p>
@@ -79,11 +79,11 @@ function rng(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a
 
 /* ---------- 图片 ---------- */
 const DISH=['lrf','zb','ysj','sbj','wh','mx','xhb','ycj','jp','ts'];
-const IMG={};DISH.forEach(k=>{const i=new Image();i.src='../img/'+k+'.jpg';IMG[k]=i});
+const EMB=new Image();EMB.src='../img/emblem.png';const IMG={};DISH.forEach(k=>{const i=new Image();i.src='../img/'+k+'.jpg';IMG[k]=i});
 
 /* ---------- 画面尺寸 ---------- */
 let W=420,H=800,S=1,DPR=1;
-function resize(){DPR=Math.min(2,window.devicePixelRatio||1);const w=innerWidth,h=innerHeight;S=w/420;W=420;H=h/S;
+function resize(){DPR=Math.min(1.75,window.devicePixelRatio||1);const w=innerWidth,h=innerHeight;S=w/420;W=420;H=h/S;
   cv.width=w*DPR;cv.height=h*DPR;ctx.setTransform(DPR*S,0,0,DPR*S,0,0)}
 addEventListener('resize',resize);resize();
 
@@ -105,17 +105,17 @@ $('snd').onclick=e=>{e.stopPropagation();muted=!muted;$('snd').textContent=muted
 ['pointerdown','pointerup'].forEach(ev=>$('snd').addEventListener(ev,e=>e.stopPropagation()));
 
 /* ---------- 游戏状态 ---------- */
-const MAXHOLD=1400, PX_PER_MS=0.30;   // 按 1 秒 ≈ 跳 300
+const MAXHOLD=1800, PX_PER_MS=0.24;   // 按 1 秒 ≈ 跳 240，比较好控制
 let G=null,best=+(localStorage.getItem('xmd_lion_best')||0);$('best').textContent='最高 '+best;
 function newGame(){const r=rng(hash('lion'+dayKey));
   G={r,poles:[],cur:0,score:0,combo:0,maxCombo:0,perf:0,jumps:0,state:'idle',hold:0,holdStart:0,cam:0,camT:0,
      lion:{x:0,y:0,sq:1,rot:0,face:1},jump:null,fallV:0,parts:[],t0:performance.now(),over:false};
-  addPole(70,95,H*.36,null);for(let i=0;i<4;i++)addPole();
+  addPole(70,115,H*.36,null);for(let i=0;i<4;i++)addPole();
   const p=G.poles[0];G.lion.x=p.x;G.lion.y=p.top;G.cam=0;G.camT=p.x-110;G.cam=G.camT;
   setScore(0)}
 function addPole(x,w,h,kind){const r=G.r,n=G.poles.length,last=G.poles[n-1];
-  if(x===undefined){const gapMin=45,gapMax=Math.min(170,110+n*3);x=last.x+last.w/2+ (gapMin+r()*(gapMax-gapMin)) ;
-    w=Math.max(34,92-n*1.1-r()*14);h=H*.30+r()*H*.16;const k=r();kind=(n>3&&k<.12)?'hongbao':(n>2&&k<.30)?'dish':null}
+  if(x===undefined){const gapMin=35,gapMax=Math.min(150,80+n*2.5);x=last.x+last.w/2+ (gapMin+r()*(gapMax-gapMin)) ;
+    w=Math.max(50,112-n*.9-r()*14);h=H*.30+r()*H*.16;const k=r();kind=(n>3&&k<.12)?'hongbao':(n>2&&k<.30)?'dish':null}
   const pole={x:x+0,w,top:H-h,h,kind,dish:kind==='dish'?DISH[Math.floor(r()*DISH.length)]:null,got:false};
   if(x!==undefined&&n>0)pole.x=x+w/2- (last?0:0);
   G.poles.push(pole)}
@@ -124,8 +124,10 @@ function pop(txt){const p=$('pop');p.textContent=txt;p.style.opacity=1;p.style.t
   pop.t=setTimeout(()=>{p.style.opacity=0;p.style.transform='translateX(-50%) translateY(-24px)'},650)}
 
 /* ---------- 操作 ---------- */
-function down(e){if(!G||G.over||$('start').hidden===false)return;audio();if(G.state!=='idle')return;G.state='charge';G.holdStart=performance.now();chargeStart();$('hint').style.opacity=0}
-function up(){if(!G||G.state!=='charge')return;chargeStop();const hold=Math.min(MAXHOLD,performance.now()-G.holdStart);launch(hold*PX_PER_MS)}
+let pending=false;
+function beginCharge(){G.state='charge';G.holdStart=performance.now();chargeStart();$('hint').style.opacity=0}
+function down(e){if(!G||G.over||$('start').hidden===false)return;audio();if(G.state==='idle')beginCharge();else if(G.state==='jump')pending=true}
+function up(){pending=false;if(!G||G.state!=='charge')return;chargeStop();const hold=Math.min(MAXHOLD,performance.now()-G.holdStart);launch(hold*PX_PER_MS)}
 cv.addEventListener('pointerdown',down);addEventListener('pointerup',up);addEventListener('pointercancel',up);
 addEventListener('contextmenu',e=>e.preventDefault());
 
@@ -134,15 +136,15 @@ function launch(dist){const L=G.lion,from={x:L.x,y:L.y};const tx=L.x+dist;
   const cur=G.poles[G.cur],nxt=G.poles[G.cur+1];let land=null,idx=-1;
   for(let i=G.cur;i<=G.cur+2&&i<G.poles.length;i++){const p=G.poles[i];if(tx>=p.x-p.w/2&&tx<=p.x+p.w/2){land=p;idx=i;break}}
   const toY=land?land.top:H+80;
-  G.jump={from,to:{x:tx,y:toY},t:0,dur:Math.max(.42,Math.min(.75,dist/520)),land,idx,peak:60+dist*.35};
+  G.jump={from,to:{x:tx,y:toY},t:0,dur:Math.max(.32,Math.min(.5,dist/700)),land,idx,peak:60+dist*.35};
   G.state='jump';G.jumps++;sfx('drum')}
 
 function landed(){const j=G.jump,L=G.lion;G.jump=null;
   if(!j.land){G.state='fall';G.fallV=0;sfx('fall');return}
   L.x=j.to.x;L.y=j.to.y;L.sq=.7;
-  if(j.idx===G.cur){G.state='idle';return}         // 跳太近，还在原桩
+  if(j.idx===G.cur){G.state='idle';if(pending){pending=false;beginCharge()}return}         // 跳太近，还在原桩
   const p=j.land,off=Math.abs(L.x-p.x);let gain;
-  if(off<=p.w*.18){G.combo++;G.perf++;gain=Math.min(10,2*G.combo);sfx('gong');pop(G.combo>1?`正中间！×${G.combo}  +${gain}`:`正中间！+${gain}`);burst(L.x,L.y,'#FFD65A',18)}
+  if(off<=p.w*.24){G.combo++;G.perf++;gain=Math.min(10,2*G.combo);sfx('gong');pop(G.combo>1?`正中间！×${G.combo}  +${gain}`:`正中间！+${gain}`);burst(L.x,L.y,'#FFD65A',18)}
   else{G.combo=0;gain=1;sfx('drum')}
   G.maxCombo=Math.max(G.maxCombo,G.combo);
   if(p.kind==='hongbao'&&!p.got){p.got=true;gain+=5;setTimeout(()=>{sfx('bonus');pop('采青！🧧 +5')},250);burst(L.x,L.y-40,'#E8262E',22)}
@@ -150,7 +152,7 @@ function landed(){const j=G.jump,L=G.lion;G.jump=null;
   const before=G.score;setScore(G.score+gain);
   if(before<TH&&G.score>=TH){setTimeout(()=>{sfx('win');pop('🎁 达标！小吃到手');burst(L.x,L.y-60,'#FFD65A',40)},500)}
   G.cur=j.idx;while(G.poles.length<G.cur+5)addPole();
-  G.camT=G.poles[G.cur].x-110;G.state='idle'}
+  G.camT=G.poles[G.cur].x-110;G.state='idle';if(pending){pending=false;beginCharge()}}
 
 function burst(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=1.5+Math.random()*3.5;G.parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2,life:1,c})}}
 
@@ -161,28 +163,40 @@ function gameOver(){G.over=true;G.state='over';if(G.score>best){best=G.score;loc
   setTimeout(()=>{$('over').hidden=false},700)}
 
 /* ---------- 画图 ---------- */
-const lanterns=[...Array(7)].map((_,i)=>({x:i*130+40,y:40+((i*37)%60),s:.8+((i*13)%5)/10}));
-function drawBg(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8E1418');g.addColorStop(.55,'#C2272D');g.addColorStop(1,'#F2A23A');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  // 远处屋檐
-  ctx.save();ctx.translate(-(G?G.cam*.2:0)%420,0);ctx.fillStyle='rgba(90,10,14,.35)';
-  for(let k=-1;k<3;k++){const ox=k*420;ctx.beginPath();ctx.moveTo(ox,H*.72);ctx.lineTo(ox+60,H*.64);ctx.lineTo(ox+150,H*.64);ctx.lineTo(ox+210,H*.72);ctx.lineTo(ox+230,H*.69);ctx.lineTo(ox+280,H*.6);ctx.lineTo(ox+380,H*.6);ctx.lineTo(ox+420,H*.7);ctx.lineTo(ox+420,H);ctx.lineTo(ox,H);ctx.fill()}
-  ctx.restore();
-  // 灯笼
-  const off=(G?G.cam*.45:0);lanterns.forEach(l=>{let x=((l.x-off)%910+910)%910-60;drawLantern(x,l.y,l.s)})}
-function drawLantern(x,y,s){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.strokeStyle='rgba(255,220,140,.6)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,-40);ctx.lineTo(0,-14);ctx.stroke();
-  ctx.fillStyle='#E01E26';ctx.beginPath();ctx.ellipse(0,6,22,19,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#F7C548';ctx.fillRect(-9,-16,18,5);ctx.fillRect(-9,22,18,5);
-  ctx.strokeStyle='rgba(120,0,0,.45)';ctx.lineWidth=1.2;[-11,0,11].forEach(dx=>{ctx.beginPath();ctx.ellipse(dx*0.9,6,Math.abs(dx)?8:2,18,0,0,Math.PI*2);ctx.stroke()});
-  ctx.strokeStyle='#F7C548';ctx.beginPath();ctx.moveTo(0,27);ctx.lineTo(0,40);ctx.stroke();ctx.restore()}
+let BG=null;
+function buildBg(){const w=840,h=Math.ceil(H);const mk=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+  // 远景：西门红楼 + 屋顶
+  const far=mk(),f=far.getContext('2d');f.fillStyle='#16295a';
+  const base=h*.70;
+  // 红楼（八角楼）
+  const rx=150;f.fillStyle='#7a2a22';f.fillRect(rx-55,base-120,110,120);f.beginPath();f.moveTo(rx-62,base-120);f.lineTo(rx,base-165);f.lineTo(rx+62,base-120);f.fill();
+  f.fillStyle='#9a3a2e';for(let i=0;i<4;i++)for(let j=0;j<3;j++)f.fillRect(rx-44+i*24,base-105+j*32,14,20);
+  f.fillStyle='rgba(255,210,120,.8)';for(let i=0;i<4;i++)f.fillRect(rx-42+i*24,base-102,10,6);
+  f.fillStyle='#16295a';[[0,90],[230,70],[330,110],[470,80],[560,120],[700,90]].forEach(([x,ht])=>{f.fillRect(x,base-ht,95,ht);f.beginPath();f.moveTo(x-8,base-ht);f.lineTo(x+47,base-ht-22);f.lineTo(x+103,base-ht);f.fill()});
+  f.fillRect(0,base,w,h-base);
+  // 中景：霓虹招牌
+  const mid=mk(),m=mid.getContext('2d');
+  const signs=[['西門町','#FF5A7A'],['滷肉飯','#4FE3FF'],['鹽酥雞','#FFD65A'],['珍珠奶茶','#9BFF6A'],['雞排','#FF8A3D'],['夜市','#FF5A7A'],['西門町','#4FE3FF']];
+  signs.forEach(([t,c],i)=>{const x=40+i*118,y=h*.30+((i*53)%70),bh=t.length*30+18;
+    m.fillStyle='rgba(10,18,45,.85)';m.fillRect(x-20,y,40,bh);m.strokeStyle=c;m.lineWidth=2.5;m.shadowColor=c;m.shadowBlur=14;m.strokeRect(x-20,y,40,bh);
+    m.fillStyle=c;m.font='bold 24px "PingFang SC","Microsoft YaHei",sans-serif';m.textAlign='center';m.textBaseline='top';[...t].forEach((ch,k)=>m.fillText(ch,x,y+10+k*30));m.shadowBlur=0;
+    m.fillStyle='#0d1a3d';m.fillRect(x-3,y+bh,6,h*.70-(y+bh))});
+  // 灯笼串
+  m.strokeStyle='rgba(255,220,150,.55)';m.lineWidth=1.2;m.beginPath();for(let x=0;x<=w;x+=10){const y=54+Math.sin(x/840*Math.PI*4)*14;x?m.lineTo(x,y):m.moveTo(x,y)}m.stroke();
+  for(let x=30;x<w;x+=70){const y=54+Math.sin(x/840*Math.PI*4)*14;m.save();m.translate(x,y+14);m.fillStyle='#E5533D';m.beginPath();m.ellipse(0,0,11,10,0,0,Math.PI*2);m.fill();m.fillStyle='#F7C548';m.fillRect(-5,-11,10,3);m.fillRect(-5,8,10,3);m.restore()}
+  const sky=mk(),k=sky.getContext('2d');const g=k.createLinearGradient(0,0,0,h);g.addColorStop(0,'#0f1d47');g.addColorStop(.55,'#2a2a6e');g.addColorStop(1,'#E5533D');k.fillStyle=g;k.fillRect(0,0,w,h);
+  BG={far,mid,sky}}
+function drawBg(){if(!BG||BG.sky.height!==Math.ceil(H))buildBg();ctx.drawImage(BG.sky,0,0,W,H,0,0,W,H);
+  const cam=G?G.cam:0;[[BG.far,.15],[BG.mid,.4]].forEach(([c,sp])=>{const o=((cam*sp)%840+840)%840;ctx.drawImage(c,-o,0);ctx.drawImage(c,840-o,0)})}
+function drawLantern(){}
 function drawPole(p){const x=p.x-G.cam,w=p.w;
-  // 柱身
-  const g=ctx.createLinearGradient(x-w*.32,0,x+w*.32,0);g.addColorStop(0,'#5a2a12');g.addColorStop(.5,'#9a5a2a');g.addColorStop(1,'#4a200c');
+  const g=ctx.createLinearGradient(x-w*.3,0,x+w*.3,0);g.addColorStop(0,'#9a2a1c');g.addColorStop(.5,'#E5533D');g.addColorStop(1,'#8a2216');
   ctx.fillStyle=g;ctx.fillRect(x-w*.28,p.top+8,w*.56,H-p.top);
-  ctx.fillStyle='rgba(0,0,0,.18)';for(let y=p.top+40;y<H;y+=46)ctx.fillRect(x-w*.28,y,w*.56,3);
-  // 桩面（红色圆盘）
-  ctx.fillStyle='#6d0f12';ctx.beginPath();ctx.ellipse(x,p.top+8,w/2,9,0,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle=p.kind==='hongbao'?'#F2B33D':'#D8232A';ctx.beginPath();ctx.ellipse(x,p.top,w/2,9,0,0,Math.PI*2);ctx.fill();
-  // 正中间标记（梅花）
-  ctx.fillStyle='rgba(255,230,160,.85)';for(let i=0;i<5;i++){const a=i/5*Math.PI*2-Math.PI/2;ctx.beginPath();ctx.ellipse(x+Math.cos(a)*4,p.top+Math.sin(a)*2,2.6,1.5,0,0,Math.PI*2);ctx.fill()}
+  ctx.fillStyle='#1E3570';for(let y=p.top+34;y<H;y+=60)ctx.fillRect(x-w*.28,y,w*.56,6);
+  ctx.fillStyle='#F7C548';for(let y=p.top+34;y<H;y+=60)ctx.fillRect(x-w*.28,y+6,w*.56,1.5);
+  ctx.fillStyle='#14234d';ctx.beginPath();ctx.ellipse(x,p.top+8,w/2,10,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=p.kind==='hongbao'?'#F7C548':'#fff';ctx.beginPath();ctx.ellipse(x,p.top,w/2,10,0,0,Math.PI*2);ctx.fill();
+  if(EMB.complete){ctx.save();ctx.beginPath();ctx.ellipse(x,p.top,w*.34,7,0,0,Math.PI*2);ctx.clip();ctx.drawImage(EMB,x-w*.34,p.top-7,w*.68,14);ctx.restore()}
   if(p.kind==='hongbao'&&!p.got){drawHongbao(x,p.top-34)}
   if(p.kind==='dish'&&!p.got&&IMG[p.dish]&&IMG[p.dish].complete){const s=34;ctx.save();ctx.beginPath();ctx.arc(x,p.top-26,s/2,0,Math.PI*2);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();ctx.clip();ctx.drawImage(IMG[p.dish],x-s/2,p.top-26-s/2,s,s);ctx.restore();
     ctx.strokeStyle='#F7C548';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,p.top-26,s/2,0,Math.PI*2);ctx.stroke()}}
@@ -195,7 +209,7 @@ function drawLion(){const L=G.lion,x=L.x-G.cam,y=L.y;ctx.save();ctx.translate(x,
   // 腿
   ctx.fillStyle='#F7C548';ctx.fillRect(-14,-12,7,12);ctx.fillRect(8,-12,7,12);ctx.fillStyle='#fff';ctx.fillRect(-15,-3,9,4);ctx.fillRect(7,-3,9,4);
   // 身体（毛）
-  ctx.fillStyle='#E01E26';ctx.beginPath();ctx.ellipse(-4,-22,22,14,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#E5533D';ctx.beginPath();ctx.ellipse(-4,-22,22,14,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1E3570';ctx.fillRect(-20,-24,32,4);
   ctx.fillStyle='#F7C548';for(let i=-22;i<16;i+=6){ctx.beginPath();ctx.ellipse(i,-10,4,5,0,0,Math.PI*2);ctx.fill()}
   // 尾巴
   ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-26,-28,7,9,-.6,0,Math.PI*2);ctx.fill();
@@ -203,17 +217,19 @@ function drawLion(){const L=G.lion,x=L.x-G.cam,y=L.y;ctx.save();ctx.translate(x,
   ctx.save();ctx.translate(14,-38);
   ctx.fillStyle='#F7C548';ctx.beginPath();ctx.arc(0,0,21,0,Math.PI*2);ctx.fill();               // 鬃毛
   ctx.fillStyle='#fff';for(let i=0;i<10;i++){const a=i/10*Math.PI*2;ctx.beginPath();ctx.arc(Math.cos(a)*20,Math.sin(a)*20,5,0,Math.PI*2);ctx.fill()}
-  ctx.fillStyle='#E01E26';ctx.beginPath();ctx.arc(0,0,16,0,Math.PI*2);ctx.fill();                // 脸
+  ctx.fillStyle='#E5533D';ctx.beginPath();ctx.arc(0,0,16,0,Math.PI*2);ctx.fill();                // 脸
   ctx.fillStyle='#F7C548';ctx.beginPath();ctx.moveTo(-6,-16);ctx.lineTo(0,-24);ctx.lineTo(6,-16);ctx.fill();   // 角
+  if(EMB.complete){ctx.save();ctx.beginPath();ctx.arc(0,-11,5.5,0,Math.PI*2);ctx.fillStyle='#fff';ctx.fill();ctx.clip();ctx.drawImage(EMB,-5.5,-16.5,11,11);ctx.restore()}
   ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-6,-3,6,6.5,0,0,Math.PI*2);ctx.ellipse(7,-3,6,6.5,0,0,Math.PI*2);ctx.fill();   // 眼白
   const blink=(performance.now()%3200)<120;ctx.fillStyle='#1a1a1a';
   if(blink){ctx.fillRect(-10,-3,8,1.6);ctx.fillRect(3,-3,8,1.6)}else{ctx.beginPath();ctx.arc(-4.5,-2,3,0,Math.PI*2);ctx.arc(8.5,-2,3,0,Math.PI*2);ctx.fill()}
-  ctx.fillStyle='#F7C548';ctx.fillRect(-13,-12,10,3);ctx.fillRect(3,-12,10,3);                  // 眉
+  ctx.fillStyle='#1E3570';ctx.fillRect(-13,-9,9,2.5);ctx.fillRect(4,-9,9,2.5);                  // 眉
   ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(1,9,9,5,0,0,Math.PI);ctx.fill();               // 嘴
   ctx.fillStyle='#B5121B';ctx.beginPath();ctx.ellipse(1,9,6,2.6,0,0,Math.PI);ctx.fill();
   ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.ellipse(1,4,3,2,0,0,Math.PI*2);ctx.fill();         // 鼻
   ctx.restore();ctx.restore()}
-function drawCharge(){if(G.state!=='charge')return;const k=Math.min(1,(performance.now()-G.holdStart)/MAXHOLD);const x=G.lion.x-G.cam,y=G.lion.y-100;
+function drawCharge(){if(G.state!=='charge')return;
+  if(G.jumps<3){const d=Math.min(MAXHOLD,performance.now()-G.holdStart)*PX_PER_MS;const gx=G.lion.x+d-G.cam;const n=G.poles[G.cur+1];ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.moveTo(gx,(n?n.top:G.lion.y)-14);ctx.lineTo(gx-7,(n?n.top:G.lion.y)-26);ctx.lineTo(gx+7,(n?n.top:G.lion.y)-26);ctx.fill();ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('教学：箭头到桩子中间就放开',W/2,120)}const k=Math.min(1,(performance.now()-G.holdStart)/MAXHOLD);const x=G.lion.x-G.cam,y=G.lion.y-100;
   ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x-30,y,60,8);ctx.fillStyle=k<.7?'#FFD65A':'#FF7A2E';ctx.fillRect(x-30,y,60*k,8);ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.strokeRect(x-30,y,60,8)}
 
 /* ---------- 主循环 ---------- */
